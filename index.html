@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f6f73">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>if (location.protocol.startsWith('http')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l); }</script>
+<title>English Mastery</title>
+<style>
+:root{
+  --bg:#f3f5f7; --card:#ffffff; --ink:#1f2a33; --muted:#6a7a88; --line:#e3e8ec;
+  --accent:#2f6f73; --accent-2:#3f8d92; --accent-soft:#e4f0ef;
+  --ok:#2e8b57; --ok-soft:#e5f4ec; --warn:#b7791f; --warn-soft:#fbf1df; --bad:#b9473f; --bad-soft:#f9e7e5;
+  --radius:14px; --shadow:0 1px 2px rgba(20,40,60,.06),0 4px 14px rgba(20,40,60,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Rubik","Assistant",Arial,sans-serif;font-size:16px;line-height:1.6}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:rgba(243,245,247,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 20px}
+.brand{font-weight:700;letter-spacing:.3px;color:var(--accent);direction:ltr}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:1.5px}
+nav.tabs{display:flex;gap:4px;margin-inline-start:auto}
+nav.tabs button{border:0;background:transparent;padding:7px 14px;border-radius:999px;color:var(--muted)}
+nav.tabs button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{max-width:960px;margin:0 auto;padding:22px 20px 80px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px}
+.card h2,.card h3{margin:0 0 10px}
+h1{font-size:26px;margin:0 0 4px}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;padding:9px 18px;border-radius:10px;font-weight:600;transition:.15s}
+.btn:hover{background:var(--accent-2)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.sm{padding:5px 12px;font-size:14px;border-radius:8px}
+.btn.danger{background:var(--bad);border-color:var(--bad)}
+.icon-btn{border:0;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:2px 8px;font-size:14px}
+.ltr{direction:ltr;text-align:left}
+.en{direction:ltr;text-align:left;font-family:"Segoe UI",Georgia,Arial,sans-serif}
+.stat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.stat .v{font-size:28px;font-weight:700;color:var(--accent)}
+.stat .l{color:var(--muted);font-size:13.5px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.mod{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;border:1px solid transparent;cursor:pointer;transition:.15s;text-align:start;width:100%}
+.mod:hover{border-color:var(--accent-2);transform:translateY(-1px)}
+.mod .ic{font-size:26px;width:46px;height:46px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:none}
+.mod .t{font-weight:700}
+.mod .en-t{color:var(--muted);font-size:13px;direction:ltr;display:inline-block}
+.mod .s{margin-inline-start:auto;text-align:end;font-size:13px;color:var(--muted);flex:none}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--line);color:var(--muted)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.banner{background:var(--warn-soft);border:1px solid #efd9b0;border-radius:var(--radius);padding:14px 18px;margin-bottom:16px}
+.modhead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.modhead .back{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:10px;padding:6px 12px}
+.modhead .timer{margin-inline-start:auto;color:var(--muted);font-size:14px}
+.reading-text{font-size:17.5px;line-height:1.85;direction:ltr;text-align:left}
+.reading-text p{margin:0 0 14px}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q:first-child{border-top:0}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{border:1px solid var(--line);background:#fafbfc;border-radius:10px;padding:9px 14px;text-align:left;direction:ltr}
+.opt:hover:not(:disabled){border-color:var(--accent-2)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.he{direction:rtl;text-align:right}
+.fb{margin-top:8px;padding:10px 14px;border-radius:10px;font-size:14.5px}
+.fb.ok{background:var(--ok-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb.info{background:var(--accent-soft)}
+textarea,input[type=text],input[type=password],input[type=number],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent-2)}
+label.f{display:block;font-weight:600;margin:12px 0 6px}
+.wcard{border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;background:#fff}
+.wc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wc-word{font-size:30px;font-weight:700;color:var(--accent)}
+.wc-pos,.wc-ipa{color:var(--muted);font-size:14px}
+.wc-tr{font-size:20px;font-weight:600;margin:6px 0 10px}
+.wc-sec{margin-top:12px}
+.lbl{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:3px 10px;font-size:14px}
+.big-q{font-size:28px;font-weight:700;text-align:center;margin:8px 0 4px}
+.center{text-align:center}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.score{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.score b{font-size:22px;color:var(--accent)}
+.corr{border-inline-start:3px solid var(--accent-2);padding:6px 12px;margin:8px 0;background:#fafbfc;border-radius:6px}
+.corr .o{color:var(--bad);text-decoration:line-through;direction:ltr;text-align:left}
+.corr .n{color:var(--ok);font-weight:600;direction:ltr;text-align:left}
+.rec-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-inline-end:6px;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.transcript{min-height:90px;border:1px dashed var(--line);border-radius:10px;padding:12px;direction:ltr;text-align:left;background:#fcfcfd}
+.transcript .interim{color:var(--muted)}
+.line{padding:6px 10px;border-radius:8px;direction:ltr;text-align:left}
+.line.now{background:var(--accent-soft)}
+.line b{color:var(--accent)}
+.spinner{width:34px;height:34px;border:3px solid var(--accent-soft);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:10px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:90vw}
+#toast.on{opacity:.95}
+.modal-bg{position:fixed;inset:0;background:rgba(20,30,40,.35);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal{background:#fff;border-radius:var(--radius);max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+table.t td,table.t th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
+table.t th{color:var(--muted);font-weight:600;font-size:13px}
+.wordrow{cursor:pointer}
+.wordrow:hover{background:#fafbfc}
+#addSel{position:absolute;z-index:30;display:none}
+.lesson h3{color:var(--accent)}
+.ex{direction:ltr;text-align:left;background:#fafbfc;border-radius:8px;padding:6px 12px;margin:4px 0}
+.progress-ring{display:flex;align-items:center;gap:14px}
+hr.s{border:0;border-top:1px solid var(--line);margin:16px 0}
+.steps{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.steps span{padding:3px 12px;border-radius:999px;background:var(--line);color:var(--muted);font-size:13px}
+.steps span.on{background:var(--accent);color:#fff}
+.steps span.done{background:var(--accent-soft);color:var(--accent)}
+ol.help li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand">English Mastery<small>DAILY ENGLISH PRACTICE</small></div>
+  <nav class="tabs">
+    <button data-go="home">בית</button>
+    <button data-go="vocab">אוצר מילים</button>
+    <button data-go="progress">התקדמות</button>
+    <button data-go="settings">הגדרות</button>
+  </nav>
+  <button class="btn sm" id="installBtn" style="display:none">⬇ התקנה כאפליקציה</button>
+</div></header>
+<main id="view"></main>
+<button id="addSel" class="btn sm">+ הוספה לאוצר המילים</button>
+<div id="toast"></div>
+
+<script src="adaptive-engine.js"></script>
+<script>
+'use strict';
+/* ================= Utilities ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const dstr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => dstr(new Date());
+const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return dstr(d); };
+const daysBetween = (a, b) => Math.round((parseD(b) - parseD(a)) / 86400000);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9' -]/g, ' ').replace(/\s+/g, ' ').trim();
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const arr = x => Array.isArray(x) ? x : (x ? [x] : []);
+const APP_VERSION = '1.11';
+const isRest = date => (S.profile.restDays || [5]).includes(parseD(date).getDay());
+const HE_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+function lev(a, b) {
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let prev = Array.from({length: n + 1}, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+function toast(msg, ms = 3200) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms); }
+function modal(html) {
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal">${html}</div>`;
+  bg.addEventListener('click', e => { if (e.target === bg) bg.remove(); });
+  document.body.appendChild(bg); return bg;
+}
+const fmtMin = sec => Math.round((sec || 0) / 60);
+
+/* ================= Storage (IndexedDB) ================= */
+const DB = {
+  db: null,
+  open() { return new Promise((res, rej) => { const r = indexedDB.open('english-mastery', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { this.db = r.result; res(); }; r.onerror = () => rej(r.error); }); },
+  st(mode) { return this.db.transaction('kv', mode).objectStore('kv'); },
+  req(r) { return new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  get(k) { return this.req(this.st('readonly').get(k)); },
+  set(k, v) { if (tabInactive) return Promise.resolve(); return this.req(this.st('readwrite').put(v, k)); },
+  del(k) { return this.req(this.st('readwrite').delete(k)); },
+  keys() { return this.req(this.st('readonly').getAllKeys()); },
+  clear() { return this.req(this.st('readwrite').clear()); },
+  async dump() { const o = {}; for (const k of await this.keys()) o[k] = await this.get(k); return o; }
+};
+
+/* ================= State ================= */
+const DEFAULT_PROFILE = {
+  name: '', field: '', goals: ['work', 'conversation'], onboarded: false, level: 'b2', restDays: [5], provider: 'gemini', geminiKey: '', groqKey: '', geminiModel: '', groqModel: 'llama-3.3-70b-versatile',
+  newPerDay: 10, voiceA: '', voiceB: '', rate: 1,
+  grammar: { current: -1, lastLesson: null, mastery: {} }, createdAt: null
+};
+const S = { profile: null, words: {}, mistakes: [], day: null };
+async function getDay(date) {
+  return (await DB.get('day:' + date)) || { date, reading: null, newWordIds: [], grammar: null, tasks: null, progress: {}, seconds: {} };
+}
+async function loadState() {
+  S.profile = Object.assign(structuredClone(DEFAULT_PROFILE), (await DB.get('profile')) || {});
+  S.profile.grammar = Object.assign({ current: -1, lastLesson: null, mastery: {} }, S.profile.grammar);
+  if (!S.profile.createdAt) { S.profile.createdAt = today(); await saveProfile(); }
+  if (initAdaptive()) await saveProfile();
+  S.words = (await DB.get('words')) || {};
+  S.mistakes = (await DB.get('mistakes')) || [];
+  S.day = await getDay(today());
+}
+const saveProfile = () => DB.set('profile', S.profile);
+const saveWords = () => DB.set('words', S.words);
+const saveMistakes = () => DB.set('mistakes', S.mistakes);
+const saveDay = () => DB.set('day:' + S.day.date, S.day);
+const prog = key => (S.day.progress[key] ||= {});
+async function allDays() {
+  const keys = (await DB.keys()).filter(k => String(k).startsWith('day:')).sort();
+  const out = []; for (const k of keys) out.push(await DB.get(k)); return out;
+}
+
+/* ================= Curriculum ================= */
+const MODULES = [
+  { key: 'reading', he: 'קריאה והבנת הנקרא', en: 'Reading', min: 8, ic: '📖' },
+  { key: 'speaking', he: 'דיבור ושטף', en: 'Speaking', min: 8, ic: '🎙️' },
+  { key: 'vocabulary', he: 'אוצר מילים וחזרה', en: 'Vocabulary', min: 10, ic: '🗂️' },
+  { key: 'grammar', he: 'דקדוק', en: 'Grammar', min: 5, ic: '✏️' },
+  { key: 'writing', he: 'כתיבה מקצועית', en: 'Professional Writing', min: 5, ic: '📝' },
+  { key: 'listening', he: 'האזנה', en: 'Listening', min: 4, ic: '🎧' }
+];
+const MOD_KEYS = MODULES.map(m => m.key);
+const FIELD_ANGLES = ['a common challenge people face', 'a decision that involves trade-offs', 'new tools, methods or trends', 'working with clients, customers or the public', 'teamwork and coordination', 'a mistake and the lessons learned from it', 'explaining a key concept to a newcomer', 'quality and continuous improvement', 'planning and organizing a project', 'professional responsibility and good practice', 'a typical busy day', 'communicating with managers and colleagues'];
+const GOALS = { work: 'אנגלית לעבודה', conversation: 'שיחה יומיומית', interviews: 'ראיונות עבודה', studies: 'לימודים ואקדמיה', travel: 'נסיעות לחו"ל', reading: 'קריאה והבנה' };
+const GENERAL_TOPICS = ['Communication in international teams', 'Giving and receiving feedback', 'Running effective meetings', 'Presenting ideas persuasively', 'Critical thinking at work', 'Time management and focus', 'Job interviews', 'Negotiating priorities with a manager', 'Writing clear emails', 'Small talk with colleagues', 'Remote work and collaboration', 'Learning new skills effectively', 'Explaining a complex idea simply', 'Handling disagreement politely', 'Everyday errands: services, appointments and phone calls', 'Planning a business trip', 'Asking for help and clarifying misunderstandings', 'Starting a new job'];
+const GRAMMAR = [
+  { en: 'Present Perfect vs. Past Simple', he: 'הווה מושלם מול עבר פשוט' },
+  { en: 'Present Perfect Continuous', he: 'הווה מושלם מתמשך' },
+  { en: 'Past Perfect and narrative tenses', he: 'עבר מושלם וזמני סיפור' },
+  { en: 'Future forms (will, going to, present continuous, future perfect)', he: 'דרכי הבעת עתיד' },
+  { en: 'Conditionals 0-3', he: 'משפטי תנאי' },
+  { en: 'Mixed conditionals and alternatives to "if"', he: 'תנאי מעורב ותחליפים ל-if' },
+  { en: 'Passive voice', he: 'סביל' },
+  { en: 'Advanced passive and causative (have/get something done)', he: 'סביל מתקדם וגרימה' },
+  { en: 'Modal verbs: obligation, possibility, deduction', he: 'פעלים מודאליים' },
+  { en: 'Perfect modals (should have, could have, must have)', he: 'מודאליים בעבר' },
+  { en: 'Relative clauses: defining and non-defining', he: 'משפטי זיקה' },
+  { en: 'Reduced relative clauses and participle phrases', he: 'משפטי זיקה מקוצרים' },
+  { en: 'Articles: a, an, the, zero article', he: 'יידוע ותוויות' },
+  { en: 'Prepositions and dependent prepositions', he: 'מילות יחס' },
+  { en: 'Reported speech', he: 'דיבור עקיף' },
+  { en: 'Gerunds vs. infinitives', he: 'שם פעולה מול שם פועל' },
+  { en: 'Linking words and discourse markers', he: 'מילות קישור' },
+  { en: 'Complex and compound sentences', he: 'משפטים מורכבים ומחוברים' },
+  { en: 'Emphasis: cleft sentences and inversion', he: 'הדגשה והיפוך' },
+  { en: 'Hedging and diplomatic language', he: 'שפה זהירה ודיפלומטית' }
+];
+function dayIndex(date) { return daysBetween('2026-01-01', date); }
+function topicFor(date, salt = 0) {
+  const i = dayIndex(date) + salt, field = (S.profile.field || '').trim();
+  if (field && i % 2 === 0) return { kind: 'field', topic: `${FIELD_ANGLES[Math.floor(i / 2) % FIELD_ANGLES.length]} in the field of ${field}` };
+  return { kind: 'general', topic: GENERAL_TOPICS[(field ? Math.floor(i / 2) : i) % GENERAL_TOPICS.length] };
+}
+function lessonAnchor(date) { let d = date; for (let i = 0; i < 7; i++) { const wd = parseD(d).getDay(); if (wd === 0 || wd === 3) return d; d = addDays(d, -1); } return date; }
+function lessonDue() { const g = S.profile.grammar; return g.current < 0 || !g.lastLesson || g.lastLesson < lessonAnchor(today()); }
+function currentTopic() { const c = S.profile.grammar.current; return c >= 0 ? GRAMMAR[c % GRAMMAR.length] : null; }
+
+/* ================= FSRS (spaced repetition) ================= */
+const FSRS = (() => {
+  const W = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755];
+  const DECAY = -0.5, FACTOR = 19 / 81, RET = 0.9;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const R = (t, s) => Math.pow(1 + FACTOR * t / s, DECAY);
+  const interval = s => clamp(Math.round(s / FACTOR * (Math.pow(RET, 1 / DECAY) - 1)), 1, 365);
+  const initD = g => clamp(W[4] - W[5] * (g - 3), 1, 10);
+  const nextD = (d, g) => clamp(W[7] * initD(4) + (1 - W[7]) * (d - W[6] * (g - 3)), 1, 10);
+  const recallS = (d, s, r, g) => s * (Math.exp(W[8]) * (11 - d) * Math.pow(s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * (g === 2 ? W[15] : 1) * (g === 4 ? W[16] : 1) + 1);
+  const forgetS = (d, s, r) => Math.min(s, W[11] * Math.pow(d, -W[12]) * (Math.pow(s + 1, W[13]) - 1) * Math.exp(W[14] * (1 - r)));
+  // grade: 1 Again, 2 Hard, 3 Good, 4 Easy
+  function review(c, g, date) {
+    if (c.state === 'new' || !c.S) { c.S = W[g - 1]; c.D = initD(g); }
+    else {
+      const t = Math.max(0, daysBetween(c.last || date, date));
+      const r = R(t, c.S);
+      c.D = nextD(c.D, g);
+      c.S = g === 1 ? forgetS(c.D, c.S, r) : recallS(c.D, c.S, r, g);
+    }
+    if (g === 1) c.lapses = (c.lapses || 0) + 1;
+    c.state = 'review'; c.reps = (c.reps || 0) + 1; c.last = date;
+    c.due = addDays(date, g === 1 ? 1 : interval(c.S));
+    return c;
+  }
+  function retr(c, date) { if (c.state === 'new' || !c.S) return 0; return R(Math.max(0, daysBetween(c.last, date)), c.S); }
+  return { review, retr, interval };
+})();
+
+/* ================= Words ================= */
+function makeWord(v, source) {
+  return {
+    id: uid(), word: String(v.word || '').trim(), pos: v.pos || '', ipa: v.ipa || '', translation: v.translation || '',
+    definition: v.definition || '', example: v.example || '', collocations: arr(v.collocations), related: arr(v.related),
+    nuance: v.nuance_he || v.nuance || '', source, added: today(), stage: 0, streak: 0, prodOk: 0,
+    fsrs: { state: 'new', S: 0, D: 0, due: today(), last: null, reps: 0, lapses: 0 }, hist: []
+  };
+}
+const STAGES = ['recognition', 'recall', 'production'];
+const STAGE_HE = ['זיהוי', 'שליפה', 'הפקה'];
+function isAcquired(w) { return w.stage === 2 && (w.prodOk || 0) >= 1 && (w.fsrs.S || 0) >= 21; }
+function stageLabel(w) { if (isAcquired(w)) return '<span class="pill ok">נרכשה</span>'; if (w.fsrs.state === 'new') return '<span class="pill">חדשה</span>'; return `<span class="pill acc">${STAGE_HE[w.stage]}</span>`; }
+function reviewWord(w, grade, kind, success = grade >= 2) {
+  FSRS.review(w.fsrs, grade, today());
+  w.hist = (w.hist || []).concat({ d: today(), k: kind, g: grade }).slice(-30);
+  if (kind === STAGES[w.stage]) {
+    if (success) { w.streak = (w.streak || 0) + 1; if (w.stage < 2 && w.streak >= 2) { w.stage++; w.streak = 0; } }
+    else w.streak = 0;
+  }
+  if (kind === 'production' && success) w.prodOk = (w.prodOk || 0) + 1;
+}
+function dueWords() {
+  const t = today(), todays = new Set(S.day.newWordIds || []);
+  return Object.values(S.words).filter(w => !todays.has(w.id) && (w.fsrs.state === 'new' || w.fsrs.due <= t))
+    .sort((a, b) => (a.fsrs.due || '').localeCompare(b.fsrs.due || ''));
+}
+function newWordCount() {
+  const due = Object.values(S.words).filter(w => w.fsrs.state !== 'new' && w.fsrs.due <= today()).length;
+  const base = Math.min(12, Math.max(4, Number(S.profile.newPerDay) || 10));
+  if (due > 40) return 4; if (due > 25) return Math.min(base, 6); if (due > 15) return Math.min(base, 8); return base;
+}
+function addMistake(m) {
+  S.mistakes.push({ id: uid(), date: today(), source: m.source, category: m.category || 'other', original: m.original || '', correction: m.correction || '', why: m.why || '' });
+  if (S.mistakes.length > 600) S.mistakes = S.mistakes.slice(-600);
+}
+function mistakeSummary() {
+  const recent = S.mistakes.filter(m => daysBetween(m.date, today()) <= 30);
+  const cats = {}; recent.forEach(m => cats[m.category] = (cats[m.category] || 0) + 1);
+  const top = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c, n]) => `${c} (${n})`).join(', ');
+  const ex = recent.slice(-8).map(m => `"${m.original}" -> "${m.correction}"`).join('; ');
+  return recent.length ? `Frequent mistake categories: ${top}. Recent examples: ${ex}` : 'No recorded mistakes yet.';
+}
+const MISTAKE_CATS = ['tenses', 'articles', 'prepositions', 'word choice', 'collocations', 'word order', 'agreement', 'conditionals', 'passive', 'modals', 'register', 'linking words', 'spelling', 'other'];
+
+/* ================= AI layer ================= */
+const LEVELS = {
+  b1: { he: 'בסיסית-בינונית (B1)', desc: 'טקסטים קצרים וברורים, מילים שימושיות, הסברים מפורטים בעברית', cefr: 'B1 (intermediate)', words: '250-400', style: 'Use clear, mostly short sentences and common, high-frequency professional vocabulary. Avoid rare idioms. New words should be the most useful everyday and workplace words. Explanations in Hebrew should be detailed and simple.', dialog: '10-14' },
+  b2: { he: 'בינונית-גבוהה (B2)', desc: 'טקסטים באורך בינוני, אוצר מילים מקצועי נפוץ, מעט ביטויים', cefr: 'B2 (upper-intermediate)', words: '350-500', style: 'Use natural but clear sentences, common professional vocabulary and a few well-known idioms and phrasal verbs.', dialog: '12-16' },
+  c1: { he: 'מתקדמת (B2/C1)', desc: 'טקסטים ארוכים ומורכבים, ביטויים מתקדמים ודקויות', cefr: 'advanced (B2/C1)', words: '500-700', style: 'Aim slightly above the learner\'s level, with sophisticated vocabulary, nuance and idiomatic language.', dialog: '14-20' }
+};
+const L = () => LEVELS[S.profile.level] || LEVELS.b2;
+/* ================= Adaptive engine adapter =================
+   The math lives in adaptive-engine.js (window.AdaptiveEngine). The app only talks to it here,
+   so the model can later be replaced (for example by a server) without touching the modules. */
+const AE = window.AdaptiveEngine;
+const SKILLS = AE.SKILLS;
+const LEVEL_NUM = { b1: 1, b2: 2, c1: 3 };
+const A = () => S.profile.adaptive;
+function initAdaptive(force = false) {
+  const P = S.profile, base = LEVEL_NUM[P.level || 'b2'] || 2;
+  if (P.adaptive?.model === AE.VERSION && !force) return false;
+  if (P.adaptive && !P.adaptive.model && !force) { P.adaptive = AE.migrate(P.adaptive, base, today()); return true; } // from 1.8
+  if (P.adaptive && force) (P.adaptiveArchive ||= []).push({ until: today(), state: P.adaptive }); // keep history on re-baseline
+  P.adaptive = AE.init(base, today());
+  return true;
+}
+const skillLevel = k => A().skills[k].diff;
+const cfgText = c => `${c.cefr}${c.probe ? ' (a deliberately slightly harder task)' : ''}. ${c.style}`;
+async function logTask(rec) {
+  const key = 'tasklog:' + today().slice(0, 7);
+  const list = (await DB.get(key)) || []; list.push(rec); await DB.set(key, list);
+}
+
+const learnerProfile = () => {
+  const P = S.profile, field = (P.field || '').trim();
+  const goals = (P.goals || []).map(g => ({ work: 'English for work', conversation: 'natural everyday conversation', interviews: 'job interviews', studies: 'academic studies', travel: 'travel abroad', reading: 'reading and comprehension' }[g])).filter(Boolean);
+  return (field ? `Profession / field of work or study: ${field}.` : 'No specific profession given: use general workplace and everyday-life topics.') + (goals.length ? ` Learning goals: ${goals.join(', ')}.` : '');
+};
+const systemPrompt = () => SYSTEM.replace('__LEVEL__', L().cefr).replace('__PROFILE__', learnerProfile());
+const SYSTEM = `You are an expert English teacher and curriculum designer working inside a personal learning app.
+Learner: a native Hebrew speaker. Selected starting level: __LEVEL__ (each request below states the exact target difficulty for its skill; follow it). __PROFILE__
+Rules for ALL content:
+- Hebrew text must be natural, correct Hebrew. When addressing the learner in Hebrew, use plural / gender-neutral forms (e.g. נסו, כתבו, שימו לב). English must be natural, idiomatic and correct.
+- Keep all content clean and suitable for a conservative audience: no romance or dating, no alcohol or parties, no celebrities, sports, movies, TV, pop music or entertainment culture, no religion or religious practices of any faith, no politics, no violence, no profanity. Refer to people by role (a developer, the team lead, a colleague, a customer).
+- Prefer realistic situations from the learner's field, the workplace and everyday life.
+- Output ONLY valid JSON that matches the requested schema exactly. No markdown, no comments.`;
+
+class AIError extends Error { constructor(msg, status) { super(msg); this.status = status; } }
+function parseJSON(text) {
+  let t = String(text || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a >= 0 && b > a) t = t.slice(a, b + 1);
+  try { return JSON.parse(t); } catch { const e = new AIError('התשובה של המודל לא הייתה תקינה'); e.parse = true; throw e; }
+}
+function httpError(status, body) {
+  let msg = `שגיאה מהשרת (${status})`;
+  if (status === 400 && /api key|API_KEY/i.test(body)) msg = 'מפתח ה-API לא תקין. בדקו אותו בהגדרות.';
+  else if (status === 401 || status === 403) msg = 'אין הרשאה: המפתח לא תקין או לא פעיל. בדקו אותו בהגדרות.';
+  else if (status === 404) msg = 'המודל שנבחר לא נמצא. בהגדרות לחצו "טעינת מודלים" ובחרו מודל אחר.';
+  else if (status === 429) msg = 'הגעת למגבלת הבקשות של השכבה החינמית. נסו שוב בעוד דקה (או מחר, אם זו המגבלה היומית).';
+  else if (status >= 500) msg = 'השרת של ספק ה-AI עמוס כרגע. נסו שוב בעוד רגע.';
+  return new AIError(msg, status);
+}
+const NET_MSG = 'הדפדפן לא הצליח להגיע לשרת של ספק ה-AI. ייתכן שהכתובת חסומה בסינון האינטרנט, בתוסף לחסימת פרסומות או בחומת אש.';
+async function listModels() {
+  try { return await listModelsRaw(); } catch (e) { if (e instanceof TypeError) throw new AIError(NET_MSG); throw e; }
+}
+async function listModelsRaw() {
+  const p = S.profile;
+  if (p.provider === 'groq') {
+    if (!p.groqKey) throw new AIError('חסר מפתח Groq');
+    const r = await fetch('https://api.groq.com/openai/v1/models', { headers: { Authorization: 'Bearer ' + p.groqKey } });
+    if (!r.ok) throw httpError(r.status, await r.text());
+    return ((await r.json()).data || []).map(m => m.id).filter(id => !/whisper|tts|guard/i.test(id)).sort();
+  }
+  if (!p.geminiKey) throw new AIError('חסר מפתח Gemini');
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': p.geminiKey } });
+  if (!r.ok) throw httpError(r.status, await r.text());
+  return ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name);
+}
+function pickBestGemini(names) {
+  const ver = n => { const m = n.match(/gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
+  const bad = /(image|tts|audio|live|embed|vision|learnlm|gemma|robotics|computer)/i;
+  let pool = names.filter(n => /flash/i.test(n) && !bad.test(n) && !/lite|preview|exp/i.test(n));
+  if (!pool.length) pool = names.filter(n => /flash/i.test(n) && !bad.test(n));
+  if (!pool.length) pool = names.filter(n => !bad.test(n));
+  pool.sort((a, b) => ver(b) - ver(a) || a.length - b.length);
+  return pool[0] || names[0];
+}
+async function callAI(prompt, { temperature = 0.7 } = {}) {
+  const p = S.profile;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      let text;
+      if (p.provider === 'groq') {
+        if (!p.groqKey) throw new AIError('חסר מפתח API. הוסיפו אותו בהגדרות.');
+        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + p.groqKey },
+          body: JSON.stringify({ model: p.groqModel || 'llama-3.3-70b-versatile', temperature, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: systemPrompt() }, { role: 'user', content: prompt }] })
+        });
+        if (!r.ok) throw httpError(r.status, await r.text());
+        text = (await r.json()).choices?.[0]?.message?.content;
+      } else {
+        if (!p.geminiKey) throw new AIError('חסר מפתח API. הוסיפו אותו בהגדרות.');
+        if (!p.geminiModel) { p.geminiModel = pickBestGemini(await listModels()); await saveProfile(); }
+        const name = p.geminiModel.startsWith('models/') ? p.geminiModel : 'models/' + p.geminiModel;
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/${name}:generateContent`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': p.geminiKey },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: systemPrompt() }] }, contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature, responseMimeType: 'application/json' } })
+        });
+        if (!r.ok) throw httpError(r.status, await r.text());
+        const j = await r.json();
+        text = (j.candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('');
+      }
+      if (!text) { const e = new AIError('המודל החזיר תשובה ריקה'); e.parse = true; throw e; }
+      return parseJSON(text);
+    } catch (e) {
+      if (e instanceof TypeError) throw new AIError(NET_MSG);
+      if (e.status === 429 && attempt < 1) { toast('הגעת למגבלת הבקשות לדקה. מנסה שוב בעוד 30 שניות…', 6000); await sleep(30000); continue; }
+      if ((e.parse || e.status >= 500) && attempt < 2) { await sleep(1500); continue; }
+      throw e;
+    }
+  }
+}
+
+/* ================= Content generation ================= */
+function knownList() { return Object.values(S.words).map(w => w.word).slice(-600).join(', ') || '(none)'; }
+async function ensureReading() {
+  if (S.day.reading) return;
+  const { kind, topic } = topicFor(S.day.date);
+  const n = newWordCount();
+  const rc = AE.taskConfig(A(), 'reading', today()), vc = AE.taskConfig(A(), 'vocabulary', today()); await saveProfile();
+  const prompt = `Create today's READING lesson and VOCABULARY set.
+Topic area: "${topic}".
+${kind === 'field'
+    ? 'Text style: a high-quality professional article about this topic in the learner\'s field, presenting a real situation, weighing options and reaching a reasoned conclusion.'
+    : 'Text style: a high-quality text about professional communication or everyday spoken situations, rich in natural spoken expressions, phrasal verbs and idioms that native speakers use at work and in daily life. It may include short quoted dialogue.'}
+READING target difficulty: ${cfgText(rc)} Vocabulary in the text: ${rc.vocab}. Sentences: ${rc.syntax}. Questions: ${rc.questions}.
+VOCABULARY target difficulty (choose the new words for this level, independently of the text difficulty): ${vc.cefr}. New words: ${vc.wordLevel}.
+Return JSON of exactly this shape:
+{"reading":{"title":"string","text":"${rc.words} words; separate paragraphs with \\n\\n","meta":{"intended_cefr":"string","topic_familiarity_note":"string"},"questions":[{"type":"comprehension or inference","subtype":"one of: detail, main_idea, vocab_in_context, inference, author_intent","q":"question in English","options":["four options in English"],"answer":0,"explain_he":"short explanation in Hebrew"}],"expressions":[{"en":"advanced expression exactly as it appears in the text","he":"meaning in Hebrew","note_he":"short usage note in Hebrew"}]},
+"vocabulary":[{"word":"word or multi-word expression","pos":"part of speech","ipa":"IPA pronunciation","translation":"Hebrew translation","definition":"clear English definition","example":"natural professional example sentence that contains the exact word","collocations":["3-4 common collocations"],"related":["2-3 related words"],"nuance_he":"in Hebrew: how it differs from similar words, or register notes"}]}
+Requirements: exactly 6 questions (2 detail, 1 main_idea, 1 vocab_in_context, 1 inference, 1 author_intent), "answer" is the 0-based index of the correct option, vary its position. Exactly 5 expressions. Exactly ${n} vocabulary items, preferably taken from the text; mix single words, phrasal verbs, collocations and idiomatic professional expressions.
+Do NOT include any of these items, the learner already studies them: ${knownList()}`;
+  const res = await callAI(prompt, { temperature: 0.85 });
+  const R = res.reading || {};
+  if (!R.text || !Array.isArray(R.questions) || !Array.isArray(res.vocabulary)) throw new AIError('התוכן שנוצר לא היה שלם. נסו שוב.');
+  R.questions = R.questions.filter(q => Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length);
+  R.expressions = arr(R.expressions);
+  R.topic = topic; R.kind = kind; R.diff = rc.level; R.vocabDiff = vc.level; R.cfg = rc; R.vcfg = vc;
+  R.questions.forEach(q => { if (!['detail', 'main_idea', 'vocab_in_context', 'inference', 'author_intent'].includes(q.subtype)) q.subtype = q.type === 'inference' ? 'inference' : 'comprehension'; });
+  const known = new Set(Object.values(S.words).map(w => norm(w.word)));
+  const ids = [];
+  for (const v of res.vocabulary.slice(0, 12)) {
+    if (!v.word || !v.translation || known.has(norm(v.word))) continue;
+    const w = makeWord(v, 'reading'); w.level = vc.level; S.words[w.id] = w; ids.push(w.id); known.add(norm(w.word));
+  }
+  S.day.reading = R; S.day.newWordIds = ids;
+  await saveWords(); await saveDay();
+}
+async function ensureGrammar() {
+  if (S.day.grammar) return;
+  const g = S.profile.grammar;
+  const isLesson = lessonDue();
+  const idx = isLesson ? g.current + 1 : Math.max(0, g.current);
+  const topic = GRAMMAR[idx % GRAMMAR.length];
+  const gc = AE.taskConfig(A(), 'grammar', today()); await saveProfile();
+  const prevIds = Array.from({ length: Math.min(idx, GRAMMAR.length) }, (_, i) => String(i));
+  const weak = AE.weakTopics(A(), prevIds, 2), review = [...new Set([...weak, ...prevIds.slice(-2)])].slice(0, 3);
+  const prev = review.map(i => `[${i}] ${GRAMMAR[i].en}`).join('; ') || 'none';
+  const prompt = `Create ${isLesson ? 'an in-depth GRAMMAR LESSON plus practice' : 'a short daily GRAMMAR PRACTICE'}.
+Target difficulty: ${cfgText(gc)} Exercise complexity: ${gc.exercises}.
+Current topic: [${idx % GRAMMAR.length}] "${topic.en}". Previous topics to review (the learner's weakest first): ${prev}.
+Learner's personal mistakes: ${mistakeSummary()}
+Return JSON of exactly this shape:
+{"lesson":${isLesson ? `{"title":"string","intro_he":"2-3 sentences in Hebrew: what this structure is and why it matters at work","rules":[{"rule_he":"rule explained in Hebrew","examples":["2-3 English examples"]}],"professional_examples":["3 sophisticated professional sentences using the structure"],"common_mistakes":[{"wrong":"typical learner mistake","right":"correct version","why_he":"explanation in Hebrew"}]}` : 'null'},
+"exercises":[{"type":"mcq","topic":"topic name","topic_id":0,"prompt":"English sentence or question","options":["..."],"answer":0,"explain_he":"..."},{"type":"gap","topic":"...","prompt":"English sentence with ___ for the missing part","answers":["all acceptable answers"],"explain_he":"..."},{"type":"fix","topic":"...","prompt":"English sentence that contains exactly one error","answers":["the fully corrected sentence (all acceptable versions)"],"explain_he":"..."},{"type":"produce","topic":"...","prompt_he":"instruction in Hebrew asking the learner to write one professional sentence using the structure in a given situation","model":"a model answer in English"}]}
+Requirements: ${isLesson ? 'about 4 rules, 3 common mistakes, and 8 exercises' : '6 exercises'}; mix all four types and include 1-2 "produce" exercises; most exercises on the current topic, 1-2 on previous topics${S.mistakes.length ? ', and 1 targeting the learner\'s personal mistakes' : ''}. Use professional and everyday contexts. "answer" is a 0-based index. "topic_id" is the number in [brackets] of the topic the exercise practices.`;
+  const res = await callAI(prompt, { temperature: 0.7 });
+  if (!Array.isArray(res.exercises) || !res.exercises.length) throw new AIError('התוכן שנוצר לא היה שלם. נסו שוב.');
+  res.exercises = res.exercises.filter(x => ['mcq', 'gap', 'fix', 'produce'].includes(x.type) && (x.type !== 'mcq' || (Array.isArray(x.options) && Number.isInteger(x.answer))));
+  S.day.grammar = { diff: gc.level, cfg: gc, idx, topic, isLesson: isLesson && !!res.lesson, lesson: res.lesson || null, exercises: res.exercises };
+  if (isLesson) { g.current = idx; g.lastLesson = today(); await saveProfile(); }
+  await saveDay();
+}
+async function ensureTasks() {
+  if (S.day.tasks) return;
+  const sp = topicFor(S.day.date, 1), wr = topicFor(S.day.date, 3), li = topicFor(S.day.date, 2);
+  const fl = A().flags || {};
+  const sc = AE.taskConfig(A(), 'speaking', today()), wc = AE.taskConfig(A(), 'writing', today(), { requireComplexity: fl.writingComplexity }), lc = AE.taskConfig(A(), 'listening', today());
+  await saveProfile();
+  const focusTxt = c => c.focus.length ? ` Give the learner a natural chance to practice their weaker areas: ${c.focus.join(', ')}.` : '';
+  const prompt = `Create today's SPEAKING, WRITING and LISTENING tasks. Each skill has its own, independent target difficulty:
+- SPEAKING: ${cfgText(sc)} Question type: ${sc.complexity}. Expected answer: about ${sc.seconds} seconds.${focusTxt(sc)}
+- WRITING: ${cfgText(wc)} Required text: ${wc.structure}, ${wc.length}. Vocabulary expectations: ${wc.vocab}.${wc.requireComplexity ? ' The learner tends to write safely: require more complex structures (e.g. conditionals, contrast, subordinate clauses) explicitly in the task.' : ''}${focusTxt(wc)}
+- LISTENING: ${cfgText(lc)} Speech style: ${lc.speech}. Vocabulary: ${lc.vocab}. Sentences: ${lc.syntax}.
+Speaking topic area: "${sp.topic}" (${sp.kind === 'field' ? 'explain or argue a professional position in the learner\'s field, e.g. justify a decision and discuss pros and cons' : 'natural spoken English: a realistic conversation-style or opinion question about work or everyday life'}).
+Writing topic area: "${wr.topic}" (short, realistic writing that fits the learner's field and goals: e.g. a message to a colleague or manager, an email to a client, a request, a short report or summary, a reply to feedback, an explanation of a decision).
+Listening topic area: "${li.topic}".
+Grammar structure the learner is practicing this week: ${currentTopic()?.en || 'general accuracy'}.
+Return JSON of exactly this shape:
+{"speaking":{"prompt":"the speaking question in English","context_he":"1-2 sentences in Hebrew describing the situation","tips":["4 useful English phrases for the answer"],"seconds":${sc.seconds}},
+"writing":{"task":"the writing task in English, with a concrete scenario","task_he":"short Hebrew summary of the task","length":"${wc.length}","focus":["2-3 things to focus on, in Hebrew"]},
+"listening":{"title":"string","setting_he":"one sentence in Hebrew: who is talking and where","speakers":[{"name":"role-based name, e.g. Team Lead","role":"string"},{"name":"string","role":"string"}],"lines":[{"speaker":0,"text":"one natural spoken line"}],"questions":[{"q":"question in English","subtype":"detail, main_idea or inference","options":["four options"],"answer":0,"explain_he":"short explanation in Hebrew"}],"expressions":[{"en":"spoken expression used in the dialogue","he":"meaning in Hebrew"}]}}
+Requirements: the dialogue has ${lc.lines} lines alternating between speaker 0 and 1, sounds like real speech (contractions, fillers, phrasal verbs, idioms); exactly 4 listening questions (detail, main idea, inference); 4 expressions; vary answer positions.`;
+  const res = await callAI(prompt, { temperature: 0.85 });
+  if (!res.speaking?.prompt || !res.writing?.task || !Array.isArray(res.listening?.lines)) throw new AIError('התוכן שנוצר לא היה שלם. נסו שוב.');
+  res.listening.questions = arr(res.listening.questions).filter(q => Array.isArray(q.options) && Number.isInteger(q.answer));
+  res.diffs = { speaking: sc.level, writing: wc.level, listening: lc.level }; res.cfgs = { speaking: sc, writing: wc, listening: lc };
+  S.day.tasks = res; await saveDay();
+}
+async function evalSentences(items) {
+  // items: [{id, word, sentence}]
+  const prompt = `The learner wrote sentences to practice using vocabulary items. Evaluate each one.
+Items: ${JSON.stringify(items.map(i => ({ id: i.id, target: i.word, sentence: i.sentence })))}
+For each item decide "ok": true if the target item is used correctly and naturally with the right meaning (minor unrelated slips can still be ok, but mention them).
+Return JSON: {"results":[{"id":"same id","ok":true,"feedback_he":"short feedback in Hebrew","corrected":"a corrected or more natural version in English"}]}`;
+  const res = await callAI(prompt, { temperature: 0.2 });
+  return arr(res.results);
+}
+async function makeCard(word, context) {
+  const res = await callAI(`Create a vocabulary card for the English item "${word}".${context ? ` It appeared in this context: "${context}". Use the meaning from that context.` : ''}
+Return JSON: {"word":"base form","pos":"part of speech","ipa":"IPA","translation":"Hebrew translation","definition":"clear English definition","example":"natural professional example sentence containing the item","collocations":["3-4 common collocations"],"related":["2-3 related words"],"nuance_he":"in Hebrew: difference from similar words or register notes"}`, { temperature: 0.3 });
+  if (!res.word || !res.translation) throw new AIError('לא הצלחתי ליצור כרטיס למילה הזו.');
+  return res;
+}
+async function addWordFlow(text, context, source) {
+  const t = text.trim();
+  if (!t) return;
+  if (Object.values(S.words).some(w => norm(w.word) === norm(t))) { toast('המילה כבר נמצאת באוצר המילים שלך'); return; }
+  toast('יוצרים כרטיס מילה…');
+  try {
+    const card = await makeCard(t, context);
+    if (Object.values(S.words).some(w => norm(w.word) === norm(card.word))) { toast('המילה כבר נמצאת באוצר המילים שלך'); return; }
+    const w = makeWord(card, source); w.level = Math.round(AE.estimate(A().skills.vocabulary).mean * 4) / 4; S.words[w.id] = w; await saveWords();
+    toast(`"${w.word}" נוספה לאוצר המילים ✓`);
+  } catch (e) { toast(e.message, 5000); }
+}
+
+/* ================= Speech ================= */
+let stopDialogue = false;
+function enVoices() { return speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); }
+function pickVoices() {
+  const vs = enVoices(), find = n => vs.find(v => v.name === n);
+  const pref = vs.filter(v => /natural|online|neural|google/i.test(v.name));
+  const pool = pref.length >= 2 ? pref : vs;
+  const a = find(S.profile.voiceA) || pool[0] || null;
+  const b = find(S.profile.voiceB) || pool.find(v => v !== a && v.lang !== a?.lang) || pool.find(v => v !== a) || a;
+  return [a, b];
+}
+function speak(text, voice, rate) {
+  return new Promise(res => {
+    const u = new SpeechSynthesisUtterance(text);
+    if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-US';
+    u.rate = rate || Number(S.profile.rate) || 1;
+    u.onend = res; u.onerror = res; speechSynthesis.speak(u);
+  });
+}
+function stopAudio() { stopDialogue = true; try { speechSynthesis.cancel(); } catch {} }
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); stopAudio(); speak(b.dataset.say, pickVoices()[0]); } });
+
+class Recorder {
+  constructor(onText, onState) { this.onText = onText; this.onState = onState; this.SR = window.SpeechRecognition || window.webkitSpeechRecognition; }
+  get supported() { return !!this.SR; }
+  start() { this.final = ''; this.active = true; this.t0 = Date.now(); this._go(); this.onState('recording'); }
+  _go() {
+    const rec = this.rec = new this.SR();
+    rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
+    rec.onresult = e => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) this.final += r[0].transcript.trim() + ' '; else interim += r[0].transcript; }
+      lastAct = Date.now(); this.onText(this.final, interim);
+    };
+    rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') { this.active = false; this.onState('denied:' + e.error); } };
+    rec.onend = () => { if (this.active) { try { this._go(); } catch { this.active = false; this.onState('stopped'); } } else this.onState('stopped'); };
+    try { rec.start(); } catch {}
+  }
+  stop() { this.active = false; this.seconds = Math.round((Date.now() - this.t0) / 1000); try { this.rec.stop(); } catch {} }
+}
+let currentRecorder = null;
+
+/* ================= Time tracking ================= */
+let activeMod = null, activeSince = 0, lastAct = Date.now();
+['click', 'keydown', 'scroll', 'mousemove'].forEach(ev => document.addEventListener(ev, () => lastAct = Date.now(), { passive: true }));
+function flushTrack() {
+  if (activeMod && activeSince) {
+    const end = Math.min(Date.now(), lastAct + 180000);
+    const sec = Math.round((end - activeSince) / 1000);
+    if (sec > 0 && sec < 3600) { S.day.seconds[activeMod] = (S.day.seconds[activeMod] || 0) + sec; saveDay(); }
+  }
+  activeSince = activeMod ? Date.now() : 0;
+}
+function startTrack(k) { flushTrack(); activeMod = k; activeSince = Date.now(); lastAct = Date.now(); }
+function stopTrack() { flushTrack(); activeMod = null; activeSince = 0; }
+document.addEventListener('visibilitychange', () => { if (document.hidden) { flushTrack(); activeSince = 0; } else if (activeMod) { activeSince = Date.now(); lastAct = Date.now(); } });
+setInterval(() => { if (activeMod && !document.hidden) { flushTrack(); const el = $('#modTimer'); if (el) el.textContent = timerText(activeMod); } }, 15000);
+function timerText(k) { const m = MODULES.find(x => x.key === k); return `⏱ ${fmtMin(S.day.seconds[k])} / ${m.min} דק'`; }
+function todaySeconds(d = S.day) { return Object.values(d.seconds || {}).reduce((a, b) => a + b, 0); }
+
+/* ================= Router ================= */
+const VIEWS = {};
+async function render() {
+  if (S.day.date !== today()) { stopTrack(); S.day = await getDay(today()); }
+  const name = (location.hash.slice(1) || 'home');
+  let view = VIEWS[name] ? name : 'home';
+  if (!S.profile.onboarded && view !== 'settings') view = 'welcome';
+  stopAudio(); if (currentRecorder) { currentRecorder.stop(); currentRecorder = null; }
+  $('#addSel').style.display = 'none';
+  if (MOD_KEYS.includes(view)) startTrack(view); else stopTrack();
+  $$('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.go === view));
+  window.scrollTo(0, 0);
+  try { await VIEWS[view]($('#view')); } catch (e) { console.error(e); $('#view').innerHTML = `<div class="card"><h3>משהו השתבש</h3><p class="muted">${esc(e.message)}</p></div>`; }
+}
+function go(name) { if (location.hash.slice(1) === name) render(); else location.hash = name; }
+window.addEventListener('hashchange', render);
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+function moduleShell(key, inner) {
+  const m = MODULES.find(x => x.key === key);
+  return `<div class="modhead"><button class="back" data-go="home">→ חזרה</button>
+    <div><h1>${m.ic} ${m.he}</h1><div class="muted small en" style="text-align:start">${m.en}</div></div>
+    <div class="timer" id="modTimer">${timerText(key)}</div></div>${inner}`;
+}
+async function withLoading(el, key, fn, label) {
+  el.innerHTML = moduleShell(key, `<div class="card center"><div class="spinner"></div><p>${label}</p><p class="muted small">זה לוקח בדרך כלל 10-30 שניות</p></div>`);
+  try { await fn(); return true; }
+  catch (e) {
+    el.innerHTML = moduleShell(key, `<div class="card"><h3>לא הצלחתי להכין את התוכן</h3><p>${esc(e.message)}</p>
+      <div class="row"><button class="btn" id="retry">ניסיון נוסף</button><button class="btn ghost" data-go="settings">להגדרות</button></div></div>`);
+    $('#retry').onclick = () => render();
+    return false;
+  }
+}
+function buildObservation(key) {
+  const d = S.day, p = prog(key), base = { skill: key, date: today() };
+  if (key === 'reading' && d.reading) {
+    const items = d.reading.questions.map((q, i) => ({ kind: 'mcq', sub: q.subtype, correct: p.answers?.[i] === q.answer }));
+    return Object.assign(base, { level: d.reading.diff ?? skillLevel('reading'), items, subItems: items, characteristics: { words: (d.reading.text.match(/\S+/g) || []).length, kind: d.reading.kind, topic: d.reading.topic, cfg: d.reading.cfg, meta: d.reading.meta } });
+  }
+  if (key === 'listening' && d.tasks) {
+    const L = d.tasks.listening, plays = p.plays || 1, w = plays > 1 ? 0.6 : 1;
+    const items = L.questions.map((q, i) => ({ kind: 'mcq', sub: q.subtype || 'comprehension', correct: p.answers?.[i] === q.answer, weight: w }));
+    return Object.assign(base, { level: d.tasks.diffs?.listening ?? skillLevel('listening'), items, subItems: items, attempts: plays, rate: p.rateUsed || 1, characteristics: { lines: L.lines.length, cfg: d.tasks.cfgs?.listening } });
+  }
+  if (key === 'grammar' && d.grammar) {
+    const kinds = { mcq: ['mcq', 'g_mcq'], gap: ['typed', 'g_gap'], fix: ['typed', 'g_fix'], produce: ['production', 'g_produce'] };
+    const items = d.grammar.exercises.map((x, i) => p.res?.[i] && p.res[i] !== 'near' ? { kind: kinds[x.type][0], sub: kinds[x.type][1], correct: p.res[i] === 'ok', topic: String(x.topic_id ?? d.grammar.idx) } : null).filter(Boolean);
+    return items.length ? Object.assign(base, { level: d.grammar.diff ?? skillLevel('grammar'), items, characteristics: { topic: d.grammar.topic.en, lesson: d.grammar.isLesson, cfg: d.grammar.cfg } }) : null;
+  }
+  if (key === 'vocabulary') {
+    const items = p.vitems || [];
+    return items.length ? Object.assign(base, { level: d.reading?.vocabDiff ?? skillLevel('vocabulary'), items, characteristics: { newWords: (d.newWordIds || []).length } }) : null;
+  }
+  if ((key === 'writing' || key === 'speaking') && p.feedback?.scores) {
+    const dims = key === 'writing' ? ['clarity', 'conciseness', 'precision', 'tone', 'grammar', 'vocabulary'] : ['grammar', 'vocabulary', 'naturalness', 'fluency', 'coherence', 'register'];
+    const scores = {}; for (const k of [...dims, 'complexity']) { const v = Number(p.feedback.scores[k]); if (Number.isFinite(v) && v >= 1 && v <= 10) scores[k] = v; }
+    const text = key === 'writing' ? p.text : p.transcript, words = (String(text || '').match(/\S+/g) || []).length;
+    const reliability = AE.rubricReliability(scores, dims, { words, minWords: key === 'writing' ? 40 : 30, transcriptQuality: key === 'speaking' && !p.typeMode ? Number(p.feedback.transcript_quality) || null : null, typed: key === 'speaking' && !!p.typeMode, missingImproved: !p.feedback.improved });
+    const safeLanguage = key === 'writing' && scores.grammar >= 8 && scores.complexity != null && scores.complexity <= 4;
+    if (key === 'writing') (A().flags ||= {}).writingComplexity = safeLanguage;
+    return Object.assign(base, { level: d.tasks?.diffs?.[key] ?? skillLevel(key), rubric: { scores, reliability, overallDims: dims, safeLanguage }, attempts: p.retryFb ? 2 : 1, characteristics: { words, cfg: d.tasks?.cfgs?.[key] } });
+  }
+  return null;
+}
+async function markDone(key, score) {
+  const p = prog(key); p.done = true; if (score != null) p.score = Math.round(score);
+  if (!p.evidence) {
+    const obs = buildObservation(key);
+    if (obs) {
+      const { after } = AE.update(A(), obs);
+      if (key === 'grammar') obs.items.forEach(it => AE.grammarTopic(A(), it.topic, it.correct, it.kind === 'mcq' ? 0.25 : 0.05));
+      if (key === 'listening') AE.updateSpeed(A(), obs.rate, obs.attempts, obs.items.filter(i => i.correct).length / Math.max(1, obs.items.length));
+      await logTask({ id: uid(), user: 'local', skill: key, taskId: `${today()}:${key}`, ts: Date.now(), level: obs.level, characteristics: obs.characteristics || null,
+        rawScore: p.score ?? null, items: obs.items || null, rubric: obs.rubric || null, evalSource: obs.rubric ? 'ai-rubric' : 'auto', reliability: obs.rubric?.reliability ?? 1,
+        attempts: obs.attempts ?? 1, rate: obs.rate ?? null, aiMeta: obs.rubric ? { rubricVersion: 'rubric-v2', model: S.profile.provider === 'gemini' ? S.profile.geminiModel : S.profile.groqModel } : null,
+        estimateAfter: { mean: +after.mean.toFixed(3), sd: +after.sd.toFixed(3) }, engine: AE.VERSION });
+    }
+    p.evidence = true; await saveProfile();
+  }
+  flushTrack(); await saveDay();
+}
+function doneBox(key, text) {
+  const left = MODULES.filter(m => !prog(m.key).done && m.key !== key);
+  const next = left[0];
+  return `<div class="card center" style="background:var(--ok-soft)"><h3>✓ ${text || 'כל הכבוד, המשימה הושלמה'}</h3>
+    ${next ? `<button class="btn" data-go="${next.key}">למשימה הבאה: ${next.he}</button>` : `<p>סיימת את כל משימות היום. 🌿</p><button class="btn" data-go="home">למסך הבית</button>`}</div>`;
+}
+function scoreBlock(scores, labels) {
+  return `<div class="scores">${Object.entries(labels).map(([k, l]) => `<div class="score"><div class="small muted">${l}</div><b>${esc(scores?.[k] ?? '-')}</b><span class="muted">/10</span></div>`).join('')}</div>`;
+}
+function correctionsBlock(list) {
+  list = arr(list); if (!list.length) return '<p class="muted">לא נמצאו טעויות משמעותיות. 👏</p>';
+  return list.map(c => `<div class="corr"><div class="o">${esc(c.original)}</div><div class="n">${esc(c.better || c.correction)}</div><div class="small">${esc(c.why_he || '')}${c.category ? ` <span class="pill">${esc(c.category)}</span>` : ''}</div></div>`).join('');
+}
+function mcqHTML(q, i, chosen, he = false) {
+  const answered = chosen != null;
+  return `<div class="q" data-q="${i}"><div class="en"><b>${i + 1}.</b> ${esc(q.q || q.prompt)}</div>
+    <div class="opts">${q.options.map((o, j) => `<button class="opt ${he ? 'he' : ''} ${answered ? (j === q.answer ? 'right' : (j === chosen ? 'wrong' : '')) : ''}" data-opt="${j}" ${answered ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+    ${answered ? `<div class="fb ${chosen === q.answer ? 'ok' : 'bad'}">${chosen === q.answer ? '✓ נכון. ' : '✗ לא מדויק. '}${esc(q.explain_he || '')}</div>` : ''}</div>`;
+}
+
+/* ================= Selection → add word ================= */
+function enableWordPicking(container, source) {
+  const btn = $('#addSel');
+  container.addEventListener('mouseup', () => {
+    setTimeout(() => {
+      const sel = window.getSelection(); const t = sel.toString().trim();
+      if (!t || t.length > 50 || t.split(/\s+/).length > 6 || !/[a-z]/i.test(t)) { btn.style.display = 'none'; return; }
+      const r = sel.getRangeAt(0).getBoundingClientRect();
+      btn.style.top = (window.scrollY + r.bottom + 6) + 'px'; btn.style.left = (window.scrollX + r.left) + 'px'; btn.style.display = 'block';
+      const node = sel.anchorNode?.parentElement; const ctx = node ? node.textContent : '';
+      const sentence = (ctx.match(new RegExp(`[^.!?]*${escRe(t)}[^.!?]*[.!?]?`, 'i')) || [''])[0].trim();
+      btn.onclick = () => { btn.style.display = 'none'; sel.removeAllRanges(); addWordFlow(t.replace(/[.,;:!?"”“]+$/g, ''), sentence, source); };
+    }, 10);
+  });
+  document.addEventListener('mousedown', e => { if (e.target !== btn) btn.style.display = 'none'; }, { once: false });
+}
+
+/* ================= WELCOME ================= */
+function profileFields(P) {
+  return `<label class="f">שם (לא חובה)</label><input type="text" id="pName" value="${esc(P.name)}">
+    <label class="f">תחום עיסוק או לימודים</label><input type="text" id="pField" value="${esc(P.field || '')}" placeholder="למשל: הנדסת תוכנה, סיעוד, הוראה, ראיית חשבון, גרפיקה">
+    <p class="small muted">התחום קובע על מה יהיו חלק מהטקסטים, המילים ומשימות הכתיבה והדיבור. אפשר להשאיר ריק ולקבל נושאים כלליים.</p>
+    <label class="f">מה המטרות שלכם? (אפשר לבחור כמה)</label><div class="row">${Object.entries(GOALS).map(([k, v]) => `<label class="small"><input type="checkbox" data-goal="${k}" ${(P.goals || []).includes(k) ? 'checked' : ''}> ${v}</label>`).join('')}</div>
+    <label class="f">רמת האנגלית</label><select id="lvl">${Object.entries(LEVELS).map(([k, v]) => `<option value="${k}" ${k === (P.level || 'b2') ? 'selected' : ''}>${v.he}: ${v.desc}</option>`).join('')}</select>
+    <label class="f">ימים בלי לימוד</label><div class="row">${HE_DAYS.map((d, i) => `<label class="small"><input type="checkbox" data-rest="${i}" ${(P.restDays || []).includes(i) ? 'checked' : ''}> ${d}</label>`).join('')}</div>
+    <p class="small muted">ימים אלה לא שוברים את רצף הלימוד. אם לומדים בהם, הם נספרים.</p>`;
+}
+function readProfileFields(P, el) {
+  P.name = $('#pName', el).value.trim();
+  P.field = $('#pField', el).value.trim();
+  P.goals = $$('[data-goal]', el).filter(c => c.checked).map(c => c.dataset.goal);
+  P.restDays = $$('[data-rest]', el).filter(c => c.checked).map(c => +c.dataset.rest);
+}
+VIEWS.welcome = async el => {
+  const P = S.profile;
+  el.innerHTML = `<div class="card" style="max-width:680px;margin:0 auto"><h1>ברוכים הבאים ל-English Mastery 👋</h1>
+    <p class="muted">כל יום 40 דקות של קריאה, דיבור, אוצר מילים, דקדוק, כתיבה והאזנה, מותאמים לרמה ולתחום שלכם. כמה פרטים כדי להתאים את התוכן:</p>
+    ${profileFields(P)}
+    <div class="center" style="margin-top:20px"><button class="btn" id="startBtn">בואו נתחיל</button></div></div>`;
+  $('#startBtn').onclick = async () => {
+    readProfileFields(P, el); const lvChanged = P.level !== $('#lvl').value; P.level = $('#lvl').value; P.onboarded = true; if (lvChanged || !P.adaptive) initAdaptive(true); await saveProfile();
+    const noKey = (P.provider === 'gemini' && !P.geminiKey) || (P.provider === 'groq' && !P.groqKey);
+    go(noKey ? 'settings' : 'home');
+  };
+};
+
+/* ================= HOME ================= */
+VIEWS.home = async el => {
+  const days = await allDays();
+  const streak = computeStreak(days);
+  const sec = todaySeconds();
+  const due = dueWords().length;
+  const doneCount = MODULES.filter(m => prog(m.key).done).length;
+  const d = new Date(), topic = currentTopic();
+  const pct = Math.min(100, Math.round(sec / 60 / 40 * 100));
+  const noKey = (S.profile.provider === 'gemini' && !S.profile.geminiKey) || (S.profile.provider === 'groq' && !S.profile.groqKey);
+  el.innerHTML = `
+  ${noKey ? `<div class="banner"><b>כדי להתחיל צריך מפתח API חינמי.</b> זה לוקח דקה. <button class="btn sm" data-go="settings">להגדרה</button></div>` : ''}
+  <div class="muted small en" style="text-align:start;letter-spacing:2px">${d.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase()} · DAILY LEARNING</div>
+  <h1>שלום${S.profile.name ? ' ' + esc(S.profile.name) : ''} 👋</h1>
+  <p class="muted" style="margin-top:0">יום ${HE_DAYS[d.getDay()]}, ${d.toLocaleDateString('he-IL')} · ${doneCount}/6 משימות הושלמו היום</p>
+  <div class="grid g4" style="margin:16px 0">
+    <div class="stat"><div class="v">${streak}</div><div class="l">ימי לימוד רצופים</div></div>
+    <div class="stat"><div class="v">${fmtMin(sec)}<span class="muted" style="font-size:16px">/40</span></div><div class="l">דקות היום</div><div class="bar" style="margin-top:6px"><i style="width:${pct}%"></i></div></div>
+    <div class="stat"><div class="v">${due}</div><div class="l">מילים לחזרה היום</div></div>
+    <div class="stat"><div class="v" style="font-size:16px;line-height:1.4;padding-top:6px">${topic ? esc(topic.he) : 'עוד לא התחלנו'}</div><div class="l">נושא הדקדוק ${lessonDue() ? '<span class="pill warn">שיעור חדש היום</span>' : ''}</div></div>
+  </div>
+  <div class="grid g2">${MODULES.map(m => {
+    const p = prog(m.key), s = S.day.seconds[m.key] || 0;
+    const st = p.done ? `<span class="pill ok">הושלם${p.score != null ? ` · ${p.score}%` : ''}</span>` : s > 0 ? '<span class="pill warn">בתהליך</span>' : '<span class="pill">טרם התחיל</span>';
+    return `<button class="mod" data-go="${m.key}"><div class="ic">${m.ic}</div><div><div class="t">${m.he}</div><span class="en-t">${m.en}</span></div>
+      <div class="s">${st}<div>${fmtMin(s)}/${m.min} דק'</div></div></button>`;
+  }).join('')}</div>
+`;
+};
+function computeStreak(days) {
+  const map = {}; days.forEach(d => map[d.date] = d);
+  const learned = d => d && (MODULES.filter(m => d.progress?.[m.key]?.done).length >= 3 || todaySeconds(d) >= 20 * 60);
+  let n = 0, cur = today();
+  if (!learned(map[cur])) cur = addDays(cur, -1);
+  for (let i = 0; i < 1000; i++) {
+    if (isRest(cur)) { if (learned(map[cur])) n++; cur = addDays(cur, -1); continue; }
+    if (!learned(map[cur])) break;
+    n++; cur = addDays(cur, -1);
+  }
+  return n;
+}
+
+/* ================= READING ================= */
+VIEWS.reading = async el => {
+  if (!await withLoading(el, 'reading', ensureReading, 'מכינים את טקסט הקריאה ואת המילים של היום…')) return;
+  const R = S.day.reading, p = prog('reading'); p.answers ||= {};
+  const draw = () => {
+    const answered = Object.keys(p.answers).length, total = R.questions.length;
+    const correct = R.questions.filter((q, i) => p.answers[i] === q.answer).length;
+    el.innerHTML = moduleShell('reading', `
+      <div class="card"><div class="row"><span class="pill acc">${R.kind === 'field' ? 'טקסט מקצועי' : 'תקשורת ושפה מדוברת'}</span><span class="muted small en">${esc(R.topic)}</span>
+        <button class="icon-btn" id="readAloud" style="margin-inline-start:auto">🔊 הקראה</button></div>
+        <h2 class="en" style="margin-top:10px">${esc(R.title)}</h2>
+        <div class="reading-text" id="rtext">${String(R.text).split(/\n\s*\n/).map(x => `<p>${esc(x)}</p>`).join('')}</div>
+        <p class="muted small">💡 סמנו מילה או ביטוי בטקסט כדי להוסיף אותם לאוצר המילים שלך.</p></div>
+      <div class="card"><h3>שאלות הבנה</h3>${R.questions.map((q, i) => mcqHTML(q, i, p.answers[i])).join('')}
+        ${answered === total ? `<div class="fb info">ענית נכון על ${correct} מתוך ${total}.</div>` : ''}</div>
+      <div class="card"><h3>ביטויים מתקדמים מהטקסט</h3>
+        ${R.expressions.map(x => `<div class="q"><div class="en"><b>${esc(x.en)}</b> <button class="icon-btn" data-say="${esc(x.en)}">🔊</button></div><div>${esc(x.he)}</div><div class="muted small">${esc(x.note_he || '')}</div></div>`).join('')}
+        <hr class="s"><label class="f">תרגול: כתבו משפט משלך עם אחד הביטויים</label>
+        <textarea id="expSent" class="en" placeholder="Write your sentence here...">${esc(p.sentence || '')}</textarea>
+        <div class="row" style="margin-top:8px"><button class="btn ghost sm" id="checkSent">בדיקת המשפט</button></div>
+        <div id="sentFb">${p.sentFb ? `<div class="fb ${p.sentFb.ok ? 'ok' : 'bad'}">${esc(p.sentFb.feedback_he)}<div class="en" style="margin-top:4px"><b>${esc(p.sentFb.corrected || '')}</b></div></div>` : ''}</div></div>
+      ${p.done ? doneBox('reading') : `<div class="center"><button class="btn" id="finish" ${answered < total ? 'disabled' : ''}>סיימתי את משימת הקריאה</button>${answered < total ? '<p class="muted small">ענו על כל השאלות כדי לסיים</p>' : ''}</div>`}`);
+    $$('.q[data-q]', el).forEach(qe => $$('[data-opt]', qe).forEach(b => b.onclick = async () => {
+      const i = +qe.dataset.q; p.answers[i] = +b.dataset.opt; await saveDay(); const y = window.scrollY; draw(); window.scrollTo(0, y);
+    }));
+    $('#readAloud').onclick = async () => { stopAudio(); stopDialogue = false; const [v] = pickVoices(); for (const para of String(R.text).split(/\n\s*\n/)) { if (stopDialogue) break; lastAct = Date.now(); await speak(para, v); } };
+    $('#checkSent').onclick = async () => {
+      const s = $('#expSent').value.trim(); if (!s) return; p.sentence = s;
+      $('#sentFb').innerHTML = '<div class="spinner"></div>';
+      try { const [r] = await evalSentences([{ id: 'x', word: R.expressions.map(x => x.en).join(' / '), sentence: s }]); p.sentFb = r; await saveDay(); const y = window.scrollY; draw(); window.scrollTo(0, y); }
+      catch (e) { $('#sentFb').innerHTML = `<div class="fb bad">${esc(e.message)}</div>`; }
+    };
+    const f = $('#finish'); if (f) f.onclick = async () => { await markDone('reading', correct / total * 100); draw(); };
+    enableWordPicking($('#rtext'), 'reading');
+  };
+  draw();
+};
+
+/* ================= VOCABULARY ================= */
+function cardHTML(w) {
+  return `<div class="wcard"><div class="en"><div class="wc-head"><span class="wc-word">${esc(w.word)}</span><span class="wc-pos">${esc(w.pos)}</span><span class="wc-ipa">${esc(w.ipa)}</span><button class="icon-btn" data-say="${esc(w.word)}">🔊</button></div></div>
+    <div class="wc-tr">${esc(w.translation)}</div>
+    <div class="en"><div class="wc-sec"><div class="lbl">Meaning</div>${esc(w.definition)}</div>
+    <div class="wc-sec"><div class="lbl">Professional example</div><i>"${esc(w.example)}"</i> <button class="icon-btn" data-say="${esc(w.example)}">🔊</button></div>
+    ${w.collocations.length ? `<div class="wc-sec"><div class="lbl">Common collocations</div><div class="chips">${w.collocations.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div></div>` : ''}
+    ${w.related.length ? `<div class="wc-sec"><div class="lbl">Related words</div>${w.related.map(esc).join(' · ')}</div>` : ''}</div>
+    ${w.nuance ? `<div class="wc-sec"><div class="lbl">דקויות ושימוש</div>${esc(w.nuance)}</div>` : ''}</div>`;
+}
+function clozeFor(w) {
+  if (!w.example) return null;
+  const re = new RegExp('\\b' + escRe(w.word).replace(/\s+/g, '\\s+') + '\\w*', 'i');
+  let m = w.example.match(re);
+  if (!m) { const first = w.word.split(/\s+/)[0]; if (first.length > 3) m = w.example.match(new RegExp('\\b' + escRe(first.slice(0, Math.max(4, first.length - 2))) + '\\w*', 'i')); }
+  if (!m) return null;
+  return { text: w.example.replace(m[0], '_____'), answer: m[0] };
+}
+const FALLBACK_HE = ['לשפר', 'לדחות', 'להעריך', 'לצמצם', 'ליישם', 'לתעדף', 'לאמת', 'להרחיב'];
+function heOptions(w) {
+  const others = shuffle(Object.values(S.words).filter(x => x.id !== w.id && x.translation && x.translation !== w.translation).map(x => x.translation));
+  const opts = [...new Set(others)].slice(0, 3);
+  for (const f of shuffle(FALLBACK_HE)) { if (opts.length >= 3) break; if (!opts.includes(f) && f !== w.translation) opts.push(f); }
+  return shuffle([w.translation, ...opts]);
+}
+VIEWS.vocabulary = async el => {
+  if (!await withLoading(el, 'vocabulary', ensureReading, 'מכינים את המילים של היום…')) return;
+  const p = prog('vocabulary');
+  p.step ||= (S.day.newWordIds.length ? 'learn' : 'review');
+  p.li ||= 0;
+  const W = id => S.words[id];
+  const newIds = S.day.newWordIds.filter(W);
+  const stepsBar = () => {
+    const order = ['learn', 'quiz', 'review', 'done'], names = { learn: 'מילים חדשות', quiz: 'בוחן', review: 'חזרה מצטברת', done: 'סיכום' };
+    const cur = order.indexOf(p.step === 'prodcheck' ? 'review' : p.step);
+    return `<div class="steps">${order.map((s, i) => `<span class="${i === cur ? 'on' : i < cur ? 'done' : ''}">${names[s]}</span>`).join('')}</div>`;
+  };
+  const draw = (inner) => { el.innerHTML = moduleShell('vocabulary', stepsBar() + inner); };
+
+  const learn = () => {
+    if (!newIds.length) { p.step = 'review'; return route(); }
+    const i = Math.min(p.li, newIds.length - 1), w = W(newIds[i]);
+    draw(`<div class="card"><div class="row"><span class="muted">מילה ${i + 1} מתוך ${newIds.length}</span></div><div style="margin-top:10px">${cardHTML(w)}</div>
+      <div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn ghost" id="prev" ${i === 0 ? 'disabled' : ''}>→ הקודמת</button>
+      <button class="btn" id="next">${i === newIds.length - 1 ? 'לבוחן ←' : 'הבאה ←'}</button></div></div>`);
+    $('#prev').onclick = async () => { p.li = i - 1; await saveDay(); learn(); };
+    $('#next').onclick = async () => { if (i === newIds.length - 1) { p.step = 'quiz'; p.quiz = { items: shuffle(newIds), i: 0, correct: 0 }; } else p.li = i + 1; await saveDay(); route(); };
+  };
+
+  const quiz = () => {
+    const q = p.quiz;
+    if (q.i >= q.items.length) { p.step = 'review'; saveDay(); return route(); }
+    const w = W(q.items[q.i]); if (!w) { q.i++; return quiz(); }
+    const opts = heOptions(w);
+    draw(`<div class="card"><div class="muted">בוחן על המילים החדשות · ${q.i + 1}/${q.items.length}</div>
+      <div class="big-q en" style="text-align:center">${esc(w.word)} <button class="icon-btn" data-say="${esc(w.word)}">🔊</button></div>
+      <p class="center muted">מה התרגום הנכון?</p><div class="opts">${opts.map(o => `<button class="opt he" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="qfb"></div></div>`);
+    $$('[data-o]', el).forEach(b => b.onclick = async () => {
+      const ok = b.dataset.o === w.translation;
+      $$('[data-o]', el).forEach(x => { x.disabled = true; if (x.dataset.o === w.translation) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      reviewWord(w, ok ? 3 : 1, 'recognition'); if (ok) q.correct++;
+      await saveWords(); q.i++; await saveDay();
+      $('#qfb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? '✓ נכון' : '✗ התשובה הנכונה: ' + esc(w.translation)}<div class="en small" style="margin-top:4px">${esc(w.example)}</div></div>
+        <div class="center" style="margin-top:12px"><button class="btn" id="cont">המשך</button></div>`;
+      $('#cont').onclick = quiz; $('#cont').focus();
+    });
+  };
+
+  const buildReview = () => {
+    const list = dueWords().slice(0, 25);
+    let alt = 0;
+    p.review = { queue: list.map(w => ({ id: w.id, type: w.fsrs.state === 'new' || w.stage === 0 ? 'mcq' : w.stage === 1 ? ((alt++ % 2 === 0 && clozeFor(w)) ? 'cloze' : 'typed') : 'produce' })), i: 0, correct: 0, total: 0, prod: [] };
+  };
+  const review = () => {
+    if (!p.review) buildReview();
+    const r = p.review;
+    if (r.i >= r.queue.length) { if (r.prod.length) { p.step = 'prodcheck'; saveDay(); return route(); } p.step = 'done'; saveDay(); return route(); }
+    const item = r.queue[r.i], w = W(item.id); if (!w) { r.i++; return review(); }
+    const head = `<div class="muted">חזרה מצטברת · ${r.i + 1}/${r.queue.length} · <span class="small">שלב: ${STAGE_HE[w.stage]}</span></div>`;
+    const next = async (grade, ok, msg) => {
+      reviewWord(w, grade, item.type === 'mcq' ? 'recognition' : 'recall', ok);
+      (p.vitems ||= []).push({ kind: item.type === 'mcq' ? 'mcq' : 'typed', sub: item.type === 'mcq' ? 'recognition' : 'recall', correct: !!ok, level: w.level ?? skillLevel('vocabulary') });
+      r.total++; if (ok) r.correct++; r.i++; await saveWords(); await saveDay();
+      $('#qfb').innerHTML = `<div class="fb ${ok ? (grade === 2 ? 'info' : 'ok') : 'bad'}">${msg}<div class="en small" style="margin-top:4px">${esc(w.example)}</div></div><div class="center" style="margin-top:12px"><button class="btn" id="cont">המשך</button></div>`;
+      $('#cont').onclick = review; $('#cont').focus();
+    };
+    if (item.type === 'mcq') {
+      const opts = heOptions(w);
+      draw(`<div class="card">${head}<div class="big-q en" style="text-align:center">${esc(w.word)} <button class="icon-btn" data-say="${esc(w.word)}">🔊</button></div>
+        <div class="opts">${opts.map(o => `<button class="opt he" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="qfb"></div></div>`);
+      $$('[data-o]', el).forEach(b => b.onclick = () => {
+        const ok = b.dataset.o === w.translation;
+        $$('[data-o]', el).forEach(x => { x.disabled = true; if (x.dataset.o === w.translation) x.classList.add('right'); });
+        if (!ok) b.classList.add('wrong');
+        next(ok ? 3 : 1, ok, ok ? '✓ נכון' : '✗ התשובה הנכונה: ' + esc(w.translation));
+      });
+    } else if (item.type === 'typed' || item.type === 'cloze') {
+      const cz = item.type === 'cloze' ? clozeFor(w) : null;
+      draw(`<div class="card">${head}
+        ${cz ? `<p class="center">השלימו את המילה החסרה <span class="muted">(${esc(w.translation)})</span></p><div class="big-q en" style="font-size:20px;font-weight:500;text-align:center">${esc(cz.text)}</div>`
+          : `<p class="center">איך אומרים באנגלית?</p><div class="big-q">${esc(w.translation)}</div><p class="center muted small en" style="text-align:center">${esc(w.definition)}</p>`}
+        <input type="text" id="ans" class="en" autocomplete="off" placeholder="Type the answer…" style="margin-top:10px">
+        <div class="row" style="margin-top:10px"><button class="btn" id="chk">בדיקה</button><button class="btn ghost" id="idk">לא יודע/ת</button></div><div id="qfb"></div></div>`);
+      const inp = $('#ans'); inp.focus();
+      const answers = [w.word, cz?.answer].filter(Boolean).map(norm);
+      const check = () => {
+        const a = norm(inp.value); if (!a) return;
+        $('#chk').disabled = $('#idk').disabled = inp.disabled = true;
+        const dist = Math.min(...answers.map(x => lev(a, x)));
+        if (dist === 0) next(3, true, '✓ מצוין!');
+        else if (dist <= Math.max(1, Math.floor(answers[0].length / 8))) next(2, true, `כמעט! האיות הנכון: <b class="en">${esc(cz?.answer || w.word)}</b>`);
+        else next(1, false, `✗ התשובה הנכונה: <b class="en">${esc(cz?.answer || w.word)}</b>`);
+      };
+      $('#chk').onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') check(); };
+      $('#idk').onclick = () => { $('#chk').disabled = $('#idk').disabled = inp.disabled = true; next(1, false, `התשובה: <b class="en">${esc(cz?.answer || w.word)}</b>`); };
+    } else {
+      draw(`<div class="card">${head}<p>כתבו משפט משלך, בהקשר מקצועי או יומיומי, עם:</p>
+        <div class="big-q en" style="text-align:center">${esc(w.word)}</div><p class="center">${esc(w.translation)}</p>
+        <textarea id="sent" class="en" placeholder="Your sentence…"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn" id="save">שמירה והמשך</button><button class="btn ghost" id="skip">דילוג</button></div>
+        <p class="muted small">המשפטים ייבדקו יחד בסוף החזרה.</p></div>`);
+      $('#sent').focus();
+      $('#save').onclick = async () => { const s = $('#sent').value.trim(); if (!s) return; r.prod.push({ id: w.id, word: w.word, sentence: s }); r.i++; await saveDay(); review(); };
+      $('#skip').onclick = async () => { r.i++; await saveDay(); review(); };
+    }
+  };
+
+  const prodcheck = async () => {
+    const r = p.review;
+    if (!r.prodResults) {
+      draw(`<div class="card center"><div class="spinner"></div><p>בודקים את המשפטים שכתבת…</p></div>`);
+      try { r.prodResults = await evalSentences(r.prod); }
+      catch (e) { draw(`<div class="card"><p>${esc(e.message)}</p><button class="btn" id="again">ניסיון נוסף</button> <button class="btn ghost" id="skipc">דילוג על הבדיקה</button></div>`); $('#again').onclick = prodcheck; $('#skipc').onclick = async () => { p.step = 'done'; await saveDay(); route(); }; return; }
+      for (const it of r.prod) {
+        const res = r.prodResults.find(x => x.id === it.id) || {}; const w = W(it.id); if (!w) continue;
+        reviewWord(w, res.ok ? 3 : 2, 'production', !!res.ok);
+        (p.vitems ||= []).push({ kind: 'production', sub: 'production_word', correct: !!res.ok, level: w.level ?? skillLevel('vocabulary') }); r.total++; if (res.ok) r.correct++;
+        if (!res.ok && res.corrected) addMistake({ source: 'vocabulary', category: 'word choice', original: it.sentence, correction: res.corrected, why: res.feedback_he });
+      }
+      await saveWords(); await saveMistakes(); await saveDay();
+    }
+    draw(`<div class="card"><h3>משוב על המשפטים שלך</h3>${r.prod.map(it => { const res = r.prodResults.find(x => x.id === it.id) || {}; return `<div class="q"><div><b class="en">${esc(it.word)}</b> ${res.ok ? '<span class="pill ok">נכון</span>' : '<span class="pill warn">לשיפור</span>'}</div><div class="en">${esc(it.sentence)}</div><div class="small">${esc(res.feedback_he || '')}</div>${res.corrected ? `<div class="en" style="color:var(--ok)"><b>${esc(res.corrected)}</b></div>` : ''}</div>`; }).join('')}
+      <div class="center"><button class="btn" id="fin">לסיכום</button></div></div>`);
+    $('#fin').onclick = async () => { p.step = 'done'; await saveDay(); route(); };
+  };
+
+  const done = async () => {
+    const q = p.quiz || { correct: 0, items: [] }, r = p.review || { correct: 0, total: 0 };
+    const tot = q.items.length + r.total, cor = q.correct + r.correct;
+    if (!p.done) await markDone('vocabulary', tot ? cor / tot * 100 : null);
+    draw(`<div class="card"><h3>סיכום אוצר המילים להיום</h3><div class="grid g3">
+      <div class="stat"><div class="v">${newIds.length}</div><div class="l">מילים חדשות</div></div>
+      <div class="stat"><div class="v">${r.total}</div><div class="l">חזרות</div></div>
+      <div class="stat"><div class="v">${tot ? Math.round(cor / tot * 100) : 100}%</div><div class="l">דיוק</div></div></div></div>${doneBox('vocabulary')}`);
+  };
+  const route = () => ({ learn, quiz, review, prodcheck, done }[p.step] || learn)();
+  route();
+};
+
+/* ================= GRAMMAR ================= */
+VIEWS.grammar = async el => {
+  if (!await withLoading(el, 'grammar', ensureGrammar, lessonDue() && !S.day.grammar ? 'מכינים את שיעור הדקדוק החדש…' : 'מכינים את תרגול הדקדוק…')) return;
+  const G = S.day.grammar, p = prog('grammar'); p.ans ||= {}; p.res ||= {};
+  if (G.isLesson && p.lessonRead == null) p.lessonRead = false;
+  const mast = S.profile.grammar.mastery;
+  const record = (topicName, ok) => { const k = String(G.idx); const m = mast[k] ||= { c: 0, t: 0 }; m.t++; if (ok) m.c++; };
+  const drawLesson = () => {
+    const L = G.lesson;
+    el.innerHTML = moduleShell('grammar', `<div class="card lesson"><span class="pill warn">שיעור מעמיק</span>
+      <h2 class="en" style="margin-top:8px">${esc(L.title || G.topic.en)}</h2><div class="muted">${esc(G.topic.he)}</div>
+      <p>${esc(L.intro_he)}</p>
+      ${arr(L.rules).map((r, i) => `<h3>${i + 1}. ${esc(r.rule_he)}</h3>${arr(r.examples).map(x => `<div class="ex">${esc(x)}</div>`).join('')}`).join('')}
+      <h3>בהקשר מקצועי</h3>${arr(L.professional_examples).map(x => `<div class="ex">${esc(x)} <button class="icon-btn" data-say="${esc(x)}">🔊</button></div>`).join('')}
+      <h3>טעויות נפוצות</h3>${arr(L.common_mistakes).map(c => `<div class="corr"><div class="o">${esc(c.wrong)}</div><div class="n">${esc(c.right)}</div><div class="small">${esc(c.why_he)}</div></div>`).join('')}
+      <div class="center" style="margin-top:16px"><button class="btn" id="toEx">לתרגול ←</button></div></div>`);
+    $('#toEx').onclick = async () => { p.lessonRead = true; await saveDay(); drawEx(); };
+  };
+  const drawEx = () => {
+    const ex = G.exercises;
+    const answered = ex.filter((x, i) => p.res[i] != null).length;
+    const prodPending = ex.some((x, i) => x.type === 'produce' && p.ans[i] && p.res[i] == null);
+    el.innerHTML = moduleShell('grammar', `
+      <div class="card"><div class="row"><span class="pill acc">${esc(G.topic.he)}</span><span class="en muted small">${esc(G.topic.en)}</span>
+      ${G.isLesson ? '<button class="btn ghost sm" id="showLesson" style="margin-inline-start:auto">חזרה לשיעור</button>' : ''}</div></div>
+      ${ex.map((x, i) => exHTML(x, i)).join('')}
+      ${prodPending ? '<div class="center"><button class="btn ghost" id="checkProd">בדיקת המשפטים שכתבת</button></div>' : ''}
+      ${p.done ? doneBox('grammar') : `<div class="center" style="margin-top:12px"><button class="btn" id="finish" ${answered < ex.length ? 'disabled' : ''}>סיימתי את הדקדוק להיום</button></div>`}`);
+    const sl = $('#showLesson'); if (sl) sl.onclick = drawLesson;
+    $$('[data-ex]', el).forEach(box => {
+      const i = +box.dataset.ex, x = ex[i];
+      $$('[data-opt]', box).forEach(b => b.onclick = async () => { const ok = +b.dataset.opt === x.answer; p.ans[i] = +b.dataset.opt; p.res[i] = ok ? 'ok' : 'bad'; record(x.topic, ok); if (!ok) addMistake({ source: 'grammar', category: G.topic.en, original: x.prompt, correction: x.options[x.answer], why: x.explain_he }); await persist(); redraw(); });
+      const chk = $('[data-check]', box);
+      if (chk) chk.onclick = async () => {
+        const v = $('input,textarea', box).value.trim(); if (!v) return; p.ans[i] = v;
+        if (x.type === 'produce') { await saveDay(); return redraw(); }
+        const a = norm(v), answers = arr(x.answers).map(norm);
+        const dist = Math.min(...answers.map(y => lev(a, y)));
+        if (dist === 0) p.res[i] = 'ok'; else if (dist <= 2) p.res[i] = 'near'; else p.res[i] = 'bad';
+        if (p.res[i] !== 'near') { record(x.topic, p.res[i] === 'ok'); if (p.res[i] === 'bad') addMistake({ source: 'grammar', category: G.topic.en, original: v, correction: arr(x.answers)[0], why: x.explain_he }); }
+        await persist(); redraw();
+      };
+      $$('[data-self]', box).forEach(b => b.onclick = async () => { const ok = b.dataset.self === 'ok'; p.res[i] = ok ? 'ok' : 'bad'; record(x.topic, ok); if (!ok) addMistake({ source: 'grammar', category: G.topic.en, original: p.ans[i], correction: arr(x.answers)[0], why: x.explain_he }); await persist(); redraw(); });
+    });
+    const cp = $('#checkProd');
+    if (cp) cp.onclick = async () => {
+      cp.disabled = true; cp.textContent = 'בודקים…';
+      const items = ex.map((x, i) => ({ x, i })).filter(o => o.x.type === 'produce' && p.ans[o.i] && p.res[o.i] == null).map(o => ({ id: String(o.i), word: `${G.topic.en} — task: ${o.x.prompt_he}`, sentence: p.ans[o.i] }));
+      try {
+        const results = await evalSentences(items);
+        for (const it of items) { const r = results.find(z => String(z.id) === it.id) || {}; const i = +it.id; p.res[i] = r.ok ? 'ok' : 'bad'; p.fb = p.fb || {}; p.fb[i] = r; record('', !!r.ok); if (!r.ok && r.corrected) addMistake({ source: 'grammar', category: G.topic.en, original: it.sentence, correction: r.corrected, why: r.feedback_he }); }
+        await persist(); redraw();
+      } catch (e) { toast(e.message, 5000); cp.disabled = false; cp.textContent = 'בדיקת המשפטים שכתבת'; }
+    };
+    const f = $('#finish'); if (f) f.onclick = async () => { const ok = Object.values(p.res).filter(r => r === 'ok').length; await markDone('grammar', ok / ex.length * 100); redraw(); };
+  };
+  const exHTML = (x, i) => {
+    const r = p.res[i], a = p.ans[i];
+    const typeHe = { mcq: 'בחירה', gap: 'השלמה', fix: 'תיקון שגיאה', produce: 'ניסוח משפט' }[x.type];
+    let body = '';
+    if (x.type === 'mcq') body = `<div class="en">${esc(x.prompt)}</div><div class="opts">${x.options.map((o, j) => `<button class="opt ${r ? (j === x.answer ? 'right' : j === a ? 'wrong' : '') : ''}" data-opt="${j}" ${r ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
+    else if (x.type === 'produce') body = `<div>${esc(x.prompt_he)}</div><textarea class="en" ${a ? 'disabled' : ''} placeholder="Your sentence…">${esc(a || '')}</textarea>${a ? '' : '<button class="btn sm" data-check style="margin-top:8px">שמירה</button>'}`;
+    else body = `<div class="en">${x.type === 'fix' ? '<span class="muted small">Find and correct the error:</span><br>' : ''}${esc(x.prompt)}</div><input type="text" class="en" autocomplete="off" ${r ? 'disabled' : ''} value="${esc(a || '')}" placeholder="${x.type === 'fix' ? 'Write the corrected sentence' : 'Missing word(s)'}" style="margin-top:8px">${r ? '' : '<button class="btn sm" data-check style="margin-top:8px">בדיקה</button>'}`;
+    let fb = '';
+    if (x.type === 'produce' && r) { const f = p.fb?.[i] || {}; fb = `<div class="fb ${r === 'ok' ? 'ok' : 'bad'}">${esc(f.feedback_he || '')}${f.corrected ? `<div class="en"><b>${esc(f.corrected)}</b></div>` : ''}<div class="small muted en">Model: ${esc(x.model || '')}</div></div>`; }
+    else if (x.type === 'produce' && a) fb = '<div class="fb info">נשמר, ייבדק בלחיצה על "בדיקת המשפטים שכתבת".</div>';
+    else if (r === 'near') fb = `<div class="fb info">קרוב מאוד. התשובה המצופה: <b class="en">${esc(arr(x.answers)[0])}</b><br>האם התשובה שלך נכונה?<div class="row" style="margin-top:6px"><button class="btn sm" data-self="ok">כן, צדקתי</button><button class="btn sm ghost" data-self="bad">לא, טעיתי</button></div></div>`;
+    else if (r) fb = `<div class="fb ${r === 'ok' ? 'ok' : 'bad'}">${r === 'ok' ? '✓ נכון. ' : `✗ התשובה הנכונה: <b class="en">${esc(x.type === 'mcq' ? x.options[x.answer] : arr(x.answers)[0])}</b><br>`}${esc(x.explain_he || '')}</div>`;
+    return `<div class="card" data-ex="${i}"><div class="row small muted"><b>${i + 1}</b><span class="pill">${typeHe}</span><span class="en">${esc(x.topic || '')}</span></div><div style="margin-top:6px">${body}</div>${fb}</div>`;
+  };
+  const persist = async () => { await saveDay(); await saveProfile(); await saveMistakes(); };
+  const redraw = () => { const y = window.scrollY; drawEx(); window.scrollTo(0, y); };
+  if (G.isLesson && !p.lessonRead) drawLesson(); else drawEx();
+};
+
+/* ================= WRITING ================= */
+VIEWS.writing = async el => {
+  if (!await withLoading(el, 'writing', ensureTasks, 'מכינים את משימות היום…')) return;
+  const T = S.day.tasks.writing, p = prog('writing');
+  const draw = () => {
+    const fb = p.feedback;
+    el.innerHTML = moduleShell('writing', `
+      <div class="card"><h3>המשימה</h3><div class="en" style="font-size:17px">${esc(T.task)}</div><p class="muted">${esc(T.task_he)}</p>
+        <div class="row small"><span class="pill acc">אורך: ${esc(T.length)}</span>${arr(T.focus).map(f => `<span class="pill">${esc(f)}</span>`).join('')}</div></div>
+      <div class="card"><textarea id="wtext" class="en" style="min-height:200px" ${fb ? 'disabled' : ''} placeholder="Write here…">${esc(p.text || '')}</textarea>
+        <div class="row" style="margin-top:8px"><span class="muted small" id="wc"></span>${fb ? '' : '<button class="btn" id="send" style="margin-inline-start:auto">שליחה למשוב</button>'}</div></div>
+      ${fb ? `<div class="card"><h3>משוב</h3><p>${esc(fb.summary_he)}</p>
+        ${scoreBlock(fb.scores, { clarity: 'Clarity בהירות', conciseness: 'Conciseness תמציתיות', precision: 'Precision דיוק', tone: 'Professional tone', grammar: 'Grammar דקדוק', vocabulary: 'Vocabulary אוצר מילים' })}
+        ${arr(fb.strengths_he).length ? `<p><b>חוזקות:</b> ${arr(fb.strengths_he).map(esc).join(' · ')}</p>` : ''}
+        <h3>תיקונים</h3>${correctionsBlock(fb.corrections)}
+        <h3>גרסה משופרת</h3><div class="ex" style="white-space:pre-wrap">${esc(fb.improved)}</div>
+        ${arr(fb.useful_phrases).length ? `<h3>ביטויים שכדאי לאמץ</h3><div class="chips en">${arr(fb.useful_phrases).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>` : ''}
+        ${p.done ? '' : '<div class="center" style="margin-top:14px"><button class="btn" id="fin">סיימתי</button></div>'}</div>` : ''}
+      ${p.done ? doneBox('writing') : ''}`);
+    const ta = $('#wtext'), wc = () => $('#wc').textContent = `${(ta.value.match(/\S+/g) || []).length} מילים`;
+    wc(); ta.oninput = () => { wc(); p.text = ta.value; clearTimeout(draw._t); draw._t = setTimeout(saveDay, 800); };
+    const s = $('#send');
+    if (s) s.onclick = async () => {
+      const text = ta.value.trim(); if ((text.match(/\S+/g) || []).length < 15) { toast('כתבו לפחות כמה משפטים לפני השליחה'); return; }
+      p.text = text; s.disabled = true; s.textContent = 'מנתחים…';
+      try {
+        const res = await callAI(`Evaluate the learner's professional writing.
+Rubric version: rubric-v2. Score relative to what is expected at ${AE.cefrText(S.day.tasks.diffs?.writing ?? skillLevel('writing'))}: 7-8 = solid performance at that level, 9-10 = clearly above it, 5 or less = clearly below it.
+Task: ${T.task}
+Learner's text: """${text}"""
+Return JSON: {"scores":{"clarity":1-10,"conciseness":1-10,"precision":1-10,"tone":1-10,"grammar":1-10,"vocabulary":1-10,"complexity":1-10 (how ambitious the language is: structures and vocabulary; simple-but-correct texts get a low complexity score)},"summary_he":"2-3 sentences of overall feedback in Hebrew","strengths_he":["2 strengths in Hebrew"],"corrections":[{"original":"exact problematic phrase from the text","better":"improved phrase","why_he":"explanation in Hebrew","category":"one of: ${MISTAKE_CATS.join(', ')}"}],"improved":"a polished version of the whole text, keeping the learner's ideas","useful_phrases":["3 professional phrases worth adopting"]}
+Be specific and honest; list up to 8 corrections, most important first.`, { temperature: 0.3 });
+        p.feedback = res;
+        arr(res.corrections).forEach(c => addMistake({ source: 'writing', category: c.category, original: c.original, correction: c.better, why: c.why_he }));
+        await saveMistakes(); await saveDay(); draw();
+      } catch (e) { toast(e.message, 5000); s.disabled = false; s.textContent = 'שליחה למשוב'; }
+    };
+    const f = $('#fin'); if (f) f.onclick = async () => { const sc = Object.values(p.feedback.scores || {}).map(Number).filter(n => n > 0); await markDone('writing', sc.length ? sc.reduce((a, b) => a + b) / sc.length * 10 : null); draw(); };
+  };
+  draw();
+};
+
+/* ================= SPEAKING ================= */
+VIEWS.speaking = async el => {
+  if (!await withLoading(el, 'speaking', ensureTasks, 'מכינים את משימות היום…')) return;
+  const T = S.day.tasks.speaking, p = prog('speaking');
+  let live = { final: '', interim: '' }, mode = 'main';
+  const rec = new Recorder((f, i) => { live.final = f; live.interim = i; const t = $('#tr'); if (t) t.innerHTML = `${esc(f)}<span class="interim">${esc(i)}</span>`; }, st => {
+    if (st.startsWith('denied')) { toast('אין גישה למיקרופון. אפשר להקליד את התשובה במקום.', 6000); p.typeMode = true; draw(); }
+  });
+  currentRecorder = rec;
+  const draw = () => {
+    const fb = p.feedback, recording = rec.active;
+    const canSpeak = rec.supported && !p.typeMode;
+    el.innerHTML = moduleShell('speaking', `
+      <div class="card"><h3>שאלת הדיבור</h3><div class="en" style="font-size:18px;font-weight:600">${esc(T.prompt)} <button class="icon-btn" data-say="${esc(T.prompt)}">🔊</button></div>
+        <p class="muted">${esc(T.context_he)}</p>
+        <div class="lbl">Useful phrases</div><div class="chips en">${arr(T.tips).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
+        <p class="small muted">כדאי לדבר בערך ${esc(T.seconds || 90)} שניות. קחו חצי דקה לחשוב ולארגן את התשובה לפני שמתחילים.</p></div>
+      ${!fb || mode === 'retry' ? `<div class="card"><h3>${mode === 'retry' ? 'ניסיון חוזר' : 'התשובה שלך'}</h3>
+        ${mode === 'retry' ? `<p>${esc(fb.retry_focus_he || 'נסו לומר שוב את החלק הזה בניסוח המשופר.')}</p>` : ''}
+        ${canSpeak ? `<div class="row"><button class="btn" id="recBtn">${recording ? '⏹ עצירה' : '🎙️ התחלת הקלטה'}</button>${recording ? '<span><span class="rec-dot"></span>מקליטים… דברו באנגלית</span>' : ''}</div>
+          <div class="transcript" id="tr" style="margin-top:10px">${esc(live.final)}<span class="interim">${esc(live.interim)}</span></div>
+          <p class="small muted">ההקלטה עצמה לא נשמרת, נשמר רק התמלול. <a href="#" id="typeIt">להקליד במקום לדבר</a></p>`
+          : `<p class="small muted">${rec.supported ? '' : 'הדפדפן הזה לא תומך בזיהוי דיבור (כדאי להשתמש ב-Chrome או Edge). '}אפשר להקליד את מה שהיית אומרת:</p><textarea id="typed" class="en"></textarea>`}
+        <div class="row" style="margin-top:10px"><button class="btn" id="analyze" ${recording ? 'disabled' : ''}>ניתוח התשובה</button>${mode === 'retry' ? '<button class="btn ghost" id="cancelRetry">ביטול</button>' : ''}</div></div>` : ''}
+      ${fb ? `<div class="card"><h3>משוב</h3><div class="small muted en" style="text-align:start">"${esc(p.transcript)}"</div><p>${esc(fb.summary_he)}</p>
+        ${scoreBlock(fb.scores, { grammar: 'Grammar דקדוק', vocabulary: 'Vocabulary אוצר מילים', naturalness: 'Naturalness טבעיות', fluency: 'Fluency שטף', coherence: 'Coherence סדר והיגיון', register: 'Professional register' })}
+        ${p.wpm ? `<p class="small muted">קצב דיבור: כ-${p.wpm} מילים לדקה (דיבור טבעי: 120-160).</p>` : ''}
+        ${arr(fb.strengths_he).length ? `<p><b>חוזקות:</b> ${arr(fb.strengths_he).map(esc).join(' · ')}</p>` : ''}
+        <h3>תיקונים</h3>${correctionsBlock(fb.corrections)}
+        <h3>ניסוח משופר</h3><div class="ex">${esc(fb.improved)} <button class="icon-btn" data-say="${esc(fb.improved)}">🔊</button></div>
+        ${fb.recognition_notes_he ? `<p class="small"><b>הערה על הגייה:</b> ${esc(fb.recognition_notes_he)}</p>` : ''}
+        ${p.retryFb ? `<hr class="s"><h3>הניסיון החוזר</h3><div class="small muted en" style="text-align:start">"${esc(p.retryTranscript)}"</div><p>${esc(p.retryFb.feedback_he)}</p>${p.retryFb.better ? `<div class="ex">${esc(p.retryFb.better)}</div>` : ''}` : ''}
+        ${p.done ? '' : `<div class="row" style="margin-top:14px">${p.retryFb || mode === 'retry' ? '' : '<button class="btn ghost" id="retry">נסו שוב חלק מהתשובה</button>'}<button class="btn" id="fin">סיימתי</button></div>`}</div>` : ''}
+      ${p.done ? doneBox('speaking') : ''}`);
+    const rb = $('#recBtn');
+    if (rb) rb.onclick = () => { if (rec.active) { rec.stop(); setTimeout(draw, 400); } else { live = { final: '', interim: '' }; rec.start(); draw(); } };
+    const ti = $('#typeIt'); if (ti) ti.onclick = e => { e.preventDefault(); if (rec.active) rec.stop(); p.typeMode = true; draw(); };
+    const cr = $('#cancelRetry'); if (cr) cr.onclick = () => { mode = 'main'; draw(); };
+    const an = $('#analyze');
+    if (an) an.onclick = async () => {
+      const text = ($('#typed')?.value || live.final + live.interim).trim();
+      if ((text.match(/\S+/g) || []).length < 8) { toast('התשובה קצרה מדי לניתוח. נסו לדבר עוד קצת.'); return; }
+      an.disabled = true; an.textContent = 'מנתחים…';
+      const seconds = rec.seconds || 0, words = (text.match(/\S+/g) || []).length;
+      try {
+        if (mode === 'retry') {
+          const res = await callAI(`The learner retried part of a spoken answer after feedback.
+Original question: ${T.prompt}
+Suggested improved version: ${p.feedback.improved}
+Retry focus: ${p.feedback.retry_focus_he || ''}
+Retry transcript (speech recognition; ignore punctuation): """${text}"""
+Return JSON: {"improved":true,"feedback_he":"2-3 sentences in Hebrew comparing to the first attempt: what improved and what still needs work","better":"a more natural version of the retry in English"}`, { temperature: 0.3 });
+          p.retryFb = res; p.retryTranscript = text; mode = 'main';
+        } else {
+          const res = await callAI(`Evaluate the learner's spoken answer.
+Rubric version: rubric-v2. You only see a transcript: do NOT evaluate pronunciation, accent or intonation, and do not count likely speech-recognition errors as the learner's mistakes. Score relative to what is expected at ${AE.cefrText(S.day.tasks.diffs?.speaking ?? skillLevel('speaking'))}: 7-8 = solid performance at that level, 9-10 = clearly above it, 5 or less = clearly below it.
+Question: ${T.prompt}
+Transcript from browser speech recognition (punctuation is unreliable, do not penalize it; odd words may be recognition errors caused by pronunciation): """${text}"""
+${seconds && !p.typeMode ? `Duration: ${seconds} seconds, ${words} words.` : 'The learner typed the answer instead of speaking.'}
+Return JSON: {"scores":{"grammar":1-10,"vocabulary":1-10,"naturalness":1-10,"fluency":1-10,"coherence":1-10,"register":1-10},"summary_he":"2-3 sentences of overall feedback in Hebrew","strengths_he":["2 strengths in Hebrew"],"corrections":[{"original":"phrase from the transcript","better":"more natural / correct phrase","why_he":"explanation in Hebrew","category":"one of: ${MISTAKE_CATS.join(', ')}"}],"improved":"an improved version of the whole answer, natural spoken English, same ideas","retry_focus_he":"in Hebrew: which 1-2 sentences to say again and what to improve","recognition_notes_he":"in Hebrew: words that seem misrecognized and may hint at pronunciation issues, or empty string","transcript_quality":"1-10: how reliable and coherent the transcript looks (10 = clean, 1 = mostly recognition garbage)"}
+Up to 8 corrections, most important first.`, { temperature: 0.3 });
+          p.feedback = res; p.transcript = text; p.wpm = seconds > 10 && !p.typeMode ? Math.round(words / seconds * 60) : null;
+          arr(res.corrections).forEach(c => addMistake({ source: 'speaking', category: c.category, original: c.original, correction: c.better, why: c.why_he }));
+          await saveMistakes();
+        }
+        await saveDay(); live = { final: '', interim: '' }; draw();
+      } catch (e) { toast(e.message, 5000); an.disabled = false; an.textContent = 'ניתוח התשובה'; }
+    };
+    const rt = $('#retry'); if (rt) rt.onclick = () => { mode = 'retry'; live = { final: '', interim: '' }; draw(); };
+    const f = $('#fin'); if (f) f.onclick = async () => { const sc = Object.values(p.feedback.scores || {}).map(Number).filter(n => n > 0); await markDone('speaking', sc.length ? sc.reduce((a, b) => a + b) / sc.length * 10 : null); draw(); };
+  };
+  draw();
+};
+
+/* ================= LISTENING ================= */
+VIEWS.listening = async el => {
+  if (!await withLoading(el, 'listening', ensureTasks, 'מכינים את משימות היום…')) return;
+  const L = S.day.tasks.listening, p = prog('listening'); p.answers ||= {}; p.plays ||= 0;
+  let playing = false;
+  const curRate = () => p.manualRate || A().speed?.rate || 1;   // adaptive playback speed, unless chosen manually today
+  const draw = () => {
+    const total = L.questions.length, answered = Object.keys(p.answers).length;
+    const correct = L.questions.filter((q, i) => p.answers[i] === q.answer).length;
+    const showT = p.showTranscript;
+    el.innerHTML = moduleShell('listening', `
+      <div class="card"><h3 class="en">${esc(L.title)}</h3><p class="muted">${esc(L.setting_he)}</p>
+        <div class="row"><button class="btn" id="play">${playing ? '⏹ עצירה' : p.plays ? '▶ השמעה חוזרת' : '▶ השמעה'}</button>
+        <label class="small">מהירות <select id="rate" style="width:auto;display:inline-block;padding:4px 8px">${[0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25].map(r => `<option ${curRate() === r ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
+        <span class="muted small">השמעות: ${p.plays}</span></div>
+        <p class="small muted">${p.plays ? '' : 'האזנה ראשונה בלי תמליל. נסו להבין את העיקר.'}</p>
+        <div id="lines" style="${showT ? '' : 'display:none'}">${L.lines.map((l, i) => `<div class="line" data-l="${i}"><b>${esc(L.speakers?.[l.speaker]?.name || (l.speaker ? 'B' : 'A'))}:</b> ${esc(l.text)}</div>`).join('')}</div></div>
+      <div class="card"><h3>שאלות הבנה</h3>${p.plays ? L.questions.map((q, i) => mcqHTML(q, i, p.answers[i])).join('') : '<p class="muted">השאלות יופיעו אחרי ההאזנה הראשונה.</p>'}
+        ${answered === total && total ? `<div class="fb info">ענית נכון על ${correct} מתוך ${total}.</div>` : ''}</div>
+      ${answered === total || showT ? `<div class="card"><div class="row"><h3 style="margin:0">תמליל וביטויים</h3>${showT ? '' : '<button class="btn ghost sm" id="showT" style="margin-inline-start:auto">הצגת התמליל</button>'}</div>
+        ${arr(L.expressions).map(x => `<div class="q"><b class="en">${esc(x.en)}</b> <button class="icon-btn" data-say="${esc(x.en)}">🔊</button><div>${esc(x.he)}</div></div>`).join('')}
+        ${showT ? '<p class="muted small">💡 סמנו בתמליל מילה שלא הבנת כדי להוסיף אותה לאוצר המילים.</p>' : ''}</div>` : ''}
+      ${p.done ? doneBox('listening') : `<div class="center"><button class="btn" id="finish" ${answered < total ? 'disabled' : ''}>סיימתי את ההאזנה</button></div>`}`);
+    $('#rate').onchange = async e => { p.manualRate = Number(e.target.value); await saveDay(); };
+    $('#play').onclick = async () => {
+      if (playing) { stopAudio(); playing = false; return draw(); }
+      playing = true; stopDialogue = false; draw();
+      const [a, b] = pickVoices();
+      for (let i = 0; i < L.lines.length; i++) {
+        if (stopDialogue) break;
+        $$('.line', el).forEach(x => x.classList.toggle('now', +x.dataset.l === i)); lastAct = Date.now();
+        p.rateUsed = curRate(); await speak(L.lines[i].text, L.lines[i].speaker ? b : a, p.rateUsed);
+      }
+      if (!stopDialogue) { p.plays++; await saveDay(); }
+      playing = false; draw();
+    };
+    $$('.q[data-q]', el).forEach(qe => $$('[data-opt]', qe).forEach(b => b.onclick = async () => { p.answers[+qe.dataset.q] = +b.dataset.opt; await saveDay(); const y = window.scrollY; draw(); window.scrollTo(0, y); }));
+    const st = $('#showT'); if (st) st.onclick = async () => { p.showTranscript = true; await saveDay(); draw(); };
+    const f = $('#finish'); if (f) f.onclick = async () => { await markDone('listening', total ? correct / total * 100 : null); draw(); };
+    if (showT) enableWordPicking($('#lines'), 'listening');
+  };
+  draw();
+};
+
+/* ================= VOCABULARY CENTER ================= */
+VIEWS.vocab = async el => {
+  let filter = 'all', q = '';
+  const draw = () => {
+    const all = Object.values(S.words), t = today();
+    let list = all;
+    if (filter === 'due') list = all.filter(w => w.fsrs.state !== 'new' && w.fsrs.due <= t);
+    if (filter === 'acq') list = all.filter(isAcquired);
+    if (filter === 'hard') list = all.filter(w => (w.fsrs.lapses || 0) >= 2 || (w.fsrs.D || 0) >= 7);
+    if (q) list = list.filter(w => norm(w.word).includes(norm(q)) || (w.translation || '').includes(q));
+    list = [...list].sort((a, b) => (b.added || '').localeCompare(a.added || ''));
+    el.innerHTML = `<h1>אוצר המילים שלי</h1><p class="muted">${all.length} מילים וביטויים · ${all.filter(isAcquired).length} נרכשו</p>
+      <div class="card"><div class="row"><input type="text" id="newWord" class="en" placeholder="Add a word or expression…" style="flex:1"><button class="btn" id="addW">הוספה</button></div>
+      <p class="small muted" style="margin-bottom:0">הכרטיס (תרגום, הגדרה, דוגמה ו-collocations) נוצר אוטומטית.</p></div>
+      <div class="card"><div class="row"><input type="text" id="search" placeholder="חיפוש…" value="${esc(q)}" style="flex:1;min-width:160px">
+        ${[['all', 'הכל'], ['due', 'לחזרה היום'], ['hard', 'קשות'], ['acq', 'נרכשו']].map(([k, l]) => `<button class="btn sm ${filter === k ? '' : 'ghost'}" data-f="${k}">${l}</button>`).join('')}</div>
+      <table class="t" style="margin-top:10px"><tr><th>מילה</th><th>תרגום</th><th>שלב</th><th>חזרה הבאה</th></tr>
+      ${list.map(w => `<tr class="wordrow" data-w="${w.id}"><td class="en"><b>${esc(w.word)}</b></td><td>${esc(w.translation)}</td><td>${stageLabel(w)}</td><td class="small muted">${w.fsrs.state === 'new' ? '-' : w.fsrs.due <= t ? 'היום' : new Date(parseD(w.fsrs.due)).toLocaleDateString('he-IL')}</td></tr>`).join('')}
+      </table>${list.length ? '' : '<p class="muted center">אין מילים להצגה.</p>'}</div>`;
+    $('#addW').onclick = async () => { const v = $('#newWord').value.trim(); if (!v) return; $('#addW').disabled = true; await addWordFlow(v, '', 'manual'); draw(); };
+    $('#newWord').onkeydown = e => { if (e.key === 'Enter') $('#addW').click(); };
+    $('#search').oninput = e => { q = e.target.value; const pos = e.target.selectionStart; draw(); const s = $('#search'); s.focus(); s.setSelectionRange(pos, pos); };
+    $$('[data-f]', el).forEach(b => b.onclick = () => { filter = b.dataset.f; draw(); });
+    $$('[data-w]', el).forEach(r => r.onclick = () => {
+      const w = S.words[r.dataset.w];
+      const R = Math.round(FSRS.retr(w.fsrs, today()) * 100);
+      const m = modal(`${cardHTML(w)}<div class="row small muted" style="margin-top:12px">${stageLabel(w)}<span>חזרות: ${w.fsrs.reps || 0}</span><span>שכחות: ${w.fsrs.lapses || 0}</span>${w.fsrs.state !== 'new' ? `<span>סיכוי זכירה כרגע: ${R}%</span>` : ''}</div>
+        <div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn danger sm" id="delW">מחיקת המילה</button><button class="btn" id="closeM">סגירה</button></div>`);
+      $('#closeM', m).onclick = () => m.remove();
+      $('#delW', m).onclick = async () => { if (!confirm(`למחוק את "${w.word}" מאוצר המילים?`)) return; delete S.words[w.id]; await saveWords(); m.remove(); draw(); };
+    });
+  };
+  draw();
+};
+
+/* ================= PROGRESS ================= */
+VIEWS.progress = async el => {
+  const days = await allDays(), t = today();
+  const words = Object.values(S.words), reviewed = words.filter(w => w.fsrs.state !== 'new');
+  const mastery = reviewed.length ? Math.round(reviewed.reduce((a, w) => a + FSRS.retr(w.fsrs, t), 0) / reviewed.length * 100) : 0;
+  const recent = days.filter(d => daysBetween(d.date, t) < 14);
+  const skill = k => { const s = recent.map(d => d.progress?.[k]).filter(x => x?.done && x.score != null).map(x => x.score); return s.length ? Math.round(s.reduce((a, b) => a + b) / s.length) : null; };
+  const last30 = Array.from({ length: 30 }, (_, i) => addDays(t, i - 29));
+  const byDate = Object.fromEntries(days.map(d => [d.date, d]));
+  const mins = last30.map(d => fmtMin(byDate[d] ? todaySeconds(byDate[d]) : 0));
+  const maxM = Math.max(40, ...mins);
+  const W = 640, H = 150, bw = W / 30;
+  const chart = `<svg viewBox="0 0 ${W} ${H + 20}" style="width:100%;height:auto" direction="ltr">
+    <line x1="0" x2="${W}" y1="${H - H * 40 / maxM}" y2="${H - H * 40 / maxM}" stroke="#b7791f" stroke-dasharray="4 4" stroke-width="1"/>
+    <text x="${W - 2}" y="${H - H * 40 / maxM - 4}" font-size="10" fill="#b7791f" text-anchor="end">40</text>
+    ${mins.map((m, i) => `<rect x="${i * bw + 3}" y="${H - H * m / maxM}" width="${bw - 6}" height="${H * m / maxM}" rx="3" fill="${isRest(last30[i]) ? '#cfd8dc' : '#2f6f73'}"><title>${last30[i]}: ${m} דק'</title></rect>`).join('')}
+    ${last30.map((d, i) => i % 5 === 4 ? `<text x="${i * bw + bw / 2}" y="${H + 14}" font-size="10" fill="#6a7a88" text-anchor="middle">${d.slice(8)}/${d.slice(5, 7)}</text>` : '').join('')}</svg>`;
+  const cats = {}; S.mistakes.filter(m => daysBetween(m.date, t) <= 30).forEach(m => cats[m.category] = (cats[m.category] || 0) + 1);
+  const topCats = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const gm = S.profile.grammar.mastery;
+  el.innerHTML = `<h1>ההתקדמות שלי</h1><p class="muted">תמונת מצב מבוססת על הנתונים האמיתיים שלך.</p>
+    <div class="grid g4" style="margin:14px 0">
+      <div class="stat"><div class="v">${computeStreak(days)}</div><div class="l">ימי לימוד רצופים</div></div>
+      <div class="stat"><div class="v">${words.length}</div><div class="l">מילים וביטויים</div></div>
+      <div class="stat"><div class="v">${words.filter(isAcquired).length}</div><div class="l">נרכשו (כולל הפקה)</div></div>
+      <div class="stat"><div class="v">${mastery}%</div><div class="l">שליטה באוצר המילים</div></div></div>
+    <div class="card"><h3>רמה משוערת לפי מיומנות</h3>
+      <p class="small muted" style="margin-top:0">הערכה שמתעדכנת אוטומטית לפי התרגול. היא לא ציון סופי, והיא משתנה ככל שמצטברות תוצאות.</p>
+      <div class="grid g3">${MODULES.map(m => { const e = AE.estimate(A().skills[m.key]); const conf = { high: ['הערכה יציבה', 'ok'], medium: ['הערכה בינונית', 'acc'], low: ['הערכה ראשונית', ''] }[e.confidence];
+        return `<div class="stat"><div class="l">${m.ic} ${m.he}</div><div class="v"><bdi dir="ltr">${e.label}</bdi></div><span class="pill ${conf[1]}">${conf[0]}</span></div>`; }).join('')}</div></div>
+    <div class="card"><h3>ביצועים לפי תחום <span class="muted small">(14 ימים אחרונים)</span></h3>
+      ${MODULES.map(m => { const s = skill(m.key); return `<div style="margin:10px 0"><div class="row small"><span>${m.ic} ${m.he}</span><span style="margin-inline-start:auto">${s == null ? '<span class="muted">אין נתונים עדיין</span>' : s + '%'}</span></div><div class="bar"><i style="width:${s || 0}%"></i></div></div>`; }).join('')}</div>
+    <div class="card"><h3>דקות לימוד ב-30 הימים האחרונים</h3>${chart}</div>
+    <div class="grid g2">
+      <div class="card"><h3>טעויות חוזרות <span class="muted small">(30 יום)</span></h3>
+        ${topCats.length ? topCats.map(([c, n]) => `<div class="row small" style="margin:6px 0"><span class="en">${esc(c)}</span><span style="margin-inline-start:auto" class="pill bad">${n}</span></div>`).join('') : '<p class="muted">עוד אין נתונים.</p>'}
+        ${S.mistakes.length ? `<button class="btn ghost sm" id="showMist" style="margin-top:8px">הטעויות האחרונות</button>` : ''}</div>
+      <div class="card"><h3>נושאי דקדוק</h3><table class="t">${GRAMMAR.map((g, i) => i > S.profile.grammar.current ? '' : `<tr><td>${esc(g.he)}<div class="small muted en">${esc(g.en)}</div></td><td>${gm[i]?.t ? Math.round(gm[i].c / gm[i].t * 100) + '%' : '-'}</td></tr>`).join('') || '<tr><td class="muted">עוד לא התחלנו</td></tr>'}</table></div></div>`;
+  const sm = $('#showMist');
+  if (sm) sm.onclick = () => { const m = modal(`<h3>הטעויות האחרונות</h3>${correctionsBlock(S.mistakes.slice(-30).reverse().map(x => ({ original: x.original, better: x.correction, why_he: x.why, category: x.category })))}<div class="center"><button class="btn" id="c">סגירה</button></div>`); $('#c', m).onclick = () => m.remove(); };
+};
+
+/* ================= Install ================= */
+let deferredInstall = null;
+async function promptInstall() { if (!deferredInstall) return; deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $('#installBtn').style.display = 'none'; }
+
+/* ================= SETTINGS ================= */
+async function regenNotDone() {
+  const pr = S.day.progress;
+  if (!pr.reading?.done && !pr.vocabulary?.done && !pr.vocabulary?.quiz) {
+    for (const id of S.day.newWordIds) if (S.words[id]?.fsrs.state === 'new') delete S.words[id];
+    S.day.reading = null; S.day.newWordIds = []; delete pr.reading; delete pr.vocabulary; await saveWords();
+  }
+  if (!pr.grammar?.done && S.day.grammar) { if (S.day.grammar.isLesson) { S.profile.grammar.current = S.day.grammar.idx - 1; S.profile.grammar.lastLesson = null; await saveProfile(); } S.day.grammar = null; delete pr.grammar; }
+  if (!['speaking', 'writing', 'listening'].some(k => pr[k]?.done || pr[k]?.feedback)) { S.day.tasks = null; ['speaking', 'writing', 'listening'].forEach(k => delete pr[k]); }
+  await saveDay(); toast('התוכן ייווצר מחדש כשתפתחו כל משימה ✓', 4500);
+}
+VIEWS.settings = async el => {
+  const P = S.profile;
+  const draw = () => {
+    const voices = enVoices();
+    el.innerHTML = `<h1>הגדרות</h1>
+    <div class="card"><h3>חיבור ל-AI</h3>
+      <label class="f">ספק</label><select id="prov"><option value="gemini" ${P.provider === 'gemini' ? 'selected' : ''}>Google Gemini (מומלץ)</option><option value="groq" ${P.provider === 'groq' ? 'selected' : ''}>Groq (גיבוי)</option></select>
+      ${P.provider === 'gemini' ? `
+        <ol class="help small"><li>היכנסו ל-<b class="en">aistudio.google.com</b> עם חשבון Google.</li><li>לחצו על <b class="en">Get API key</b> ואז <b class="en">Create API key</b>.</li><li>העתיקו את המפתח והדביקו כאן. אין צורך בכרטיס אשראי.</li></ol>
+        <label class="f">מפתח Gemini API</label><input type="password" id="gkey" class="en" value="${esc(P.geminiKey)}" placeholder="AIza…">`
+      : `<ol class="help small"><li>היכנסו ל-<b class="en">console.groq.com</b> ופתחו חשבון.</li><li>תחת <b class="en">API Keys</b> צרו מפתח חדש והדביקו כאן.</li></ol>
+        <label class="f">מפתח Groq API</label><input type="password" id="qkey" class="en" value="${esc(P.groqKey)}" placeholder="gsk_…">`}
+      <label class="f">מודל</label><div class="row"><select id="model" style="flex:1"><option>${esc((P.provider === 'gemini' ? P.geminiModel : P.groqModel) || '(בחירה אוטומטית)')}</option></select><button class="btn ghost sm" id="loadM">טעינת מודלים</button></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="saveAI">שמירה</button><button class="btn ghost" id="testAI">בדיקת חיבור</button><span id="aiMsg" class="small"></span></div>
+      <p class="small muted">המפתח נשמר רק במחשב שלך. בשכבה החינמית, Google רשאית להשתמש בתוכן הבקשות לשיפור המוצרים שלה, לכן לא כדאי לכתוב בתרגילים פרטים אישיים.</p></div>
+    <div class="card"><h3>לימוד</h3>
+      ${profileFields(P)}
+      <p class="small muted">שינוי הרמה או התחום משפיע על התוכן שנוצר מעכשיו.</p>
+      <label class="f">מספר מקסימלי של מילים חדשות ביום (4-12)</label><input type="number" id="npd" min="4" max="12" value="${esc(P.newPerDay)}">
+      <p class="small muted">כשמצטברות הרבה חזרות, האפליקציה מורידה אוטומטית את מספר המילים החדשות.</p>
+      <label class="f">קול ראשי (מילים, קריאה, דובר א')</label><select id="va"><option value="">אוטומטי</option>${voices.map(v => `<option ${v.name === P.voiceA ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
+      <label class="f">קול שני (דובר ב' בהאזנה)</label><select id="vb"><option value="">אוטומטי</option>${voices.map(v => `<option ${v.name === P.voiceB ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
+      <p class="small muted">${voices.length ? 'ב-Microsoft Edge יש קולות "Natural" שנשמעים טבעיים יותר.' : 'לא נמצאו קולות באנגלית בדפדפן הזה.'}</p>
+      <div class="row" style="margin-top:12px"><button class="btn" id="saveL">שמירה</button><button class="btn ghost" id="testV">🔊 בדיקת קולות</button></div></div>
+    <div class="card"><h3>גיבוי ונתונים</h3>
+      <p class="small muted">כל הנתונים נשמרים בדפדפן במחשב הזה. ניקוי נתוני הגלישה ימחק אותם, לכן כדאי לגבות מדי פעם.</p>
+      <div class="row"><button class="btn" id="exp">⬇ הורדת גיבוי</button><label class="btn ghost" style="display:inline-block">⬆ שחזור מגיבוי<input type="file" id="imp" accept=".json" hidden></label></div>
+      <hr class="s"><h3>יצירה מחדש של תוכן היום</h3><p class="small muted">אם תוכן של היום לא מתאים, אפשר ליצור אותו מחדש. ההתקדמות במשימה תתאפס.</p>
+      <div class="row"><button class="btn ghost sm" data-regen="reading">קריאה ומילים</button><button class="btn ghost sm" data-regen="grammar">דקדוק</button><button class="btn ghost sm" data-regen="tasks">דיבור, כתיבה והאזנה</button></div>
+      <hr class="s"><button class="btn danger sm" id="reset">מחיקת כל הנתונים</button></div>
+    <p class="small muted center">גרסה ${APP_VERSION}</p>`;
+    $('#prov').onchange = async e => { P.provider = e.target.value; await saveProfile(); draw(); };
+    const readKeys = () => { if ($('#gkey')) P.geminiKey = $('#gkey').value.trim(); if ($('#qkey')) P.groqKey = $('#qkey').value.trim(); const m = $('#model').value; if (m && !m.startsWith('(')) { if (P.provider === 'gemini') P.geminiModel = m; else P.groqModel = m; } };
+    $('#saveAI').onclick = async () => { readKeys(); await saveProfile(); toast('נשמר ✓'); };
+    $('#loadM').onclick = async () => {
+      readKeys(); await saveProfile(); const msg = $('#aiMsg'); msg.textContent = 'טוענים…';
+      try {
+        const names = await listModels(); const cur = P.provider === 'gemini' ? (P.geminiModel || pickBestGemini(names)) : P.groqModel;
+        $('#model').innerHTML = names.map(n => `<option ${n === cur ? 'selected' : ''}>${esc(n)}</option>`).join('');
+        msg.textContent = `נמצאו ${names.length} מודלים`; msg.style.color = 'var(--ok)';
+      } catch (e) { msg.textContent = e.message; msg.style.color = 'var(--bad)'; }
+    };
+    $('#testAI').onclick = async () => {
+      readKeys(); await saveProfile(); const msg = $('#aiMsg'); msg.textContent = 'בודקים…'; msg.style.color = '';
+      try { const r = await callAI('Return JSON: {"ok":true,"message":"a short friendly greeting in English for an English learner"}'); msg.textContent = '✓ החיבור עובד: ' + (r.message || ''); msg.style.color = 'var(--ok)'; }
+      catch (e) { msg.textContent = e.message; msg.style.color = 'var(--bad)'; }
+    };
+    $('#saveL').onclick = async () => {
+      const newLvl = $('#lvl').value, oldField = P.field || '';
+      const changed = newLvl !== (P.level || 'b2') || $('#pField').value.trim() !== oldField;
+      const lvlChanged = newLvl !== (P.level || 'b2');
+      P.level = newLvl; readProfileFields(P, el);
+      if (lvlChanged) initAdaptive(true); // a new selected level becomes the new baseline for all six skills
+      if (changed) { await saveProfile(); if (confirm('הרמה או התחום עודכנו. ליצור מחדש את משימות היום שעוד לא הושלמו?')) await regenNotDone(); }
+      P.newPerDay = Math.min(12, Math.max(4, Number($('#npd').value) || 10)); P.voiceA = $('#va').value; P.voiceB = $('#vb').value; await saveProfile(); toast('נשמר ✓'); };
+    $('#testV').onclick = async () => { P.voiceA = $('#va').value; P.voiceB = $('#vb').value; stopAudio(); const [a, b] = pickVoices(); await speak('Hi, this is the first voice.', a); await speak('And this is the second voice.', b); };
+    $('#exp').onclick = async () => { const data = await DB.dump(); const blob = new Blob([JSON.stringify({ app: 'english-mastery', v: 1, data })], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `english-mastery-backup-${today()}.json`; a.click(); };
+    $('#imp').onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try { const j = JSON.parse(await f.text()); if (j.app !== 'english-mastery' || !j.data) throw 0; if (!confirm('השחזור יחליף את כל הנתונים הנוכחיים. להמשיך?')) return; await DB.clear(); for (const [k, v] of Object.entries(j.data)) await DB.set(k, v); await loadState(); toast('הנתונים שוחזרו ✓'); go('home'); }
+      catch { toast('הקובץ לא תקין'); }
+    };
+    $$('[data-regen]', el).forEach(b => b.onclick = async () => {
+      if (!confirm('ליצור מחדש את התוכן של היום? ההתקדמות במשימה תתאפס.')) return;
+      const k = b.dataset.regen;
+      if (k === 'reading') { for (const id of S.day.newWordIds) if (S.words[id]?.fsrs.state === 'new') delete S.words[id]; S.day.reading = null; S.day.newWordIds = []; delete S.day.progress.reading; delete S.day.progress.vocabulary; await saveWords(); }
+      if (k === 'grammar') { if (S.day.grammar?.isLesson) { S.profile.grammar.current = S.day.grammar.idx - 1; S.profile.grammar.lastLesson = null; await saveProfile(); } S.day.grammar = null; delete S.day.progress.grammar; }
+      if (k === 'tasks') { S.day.tasks = null; ['speaking', 'writing', 'listening'].forEach(x => delete S.day.progress[x]); }
+      await saveDay(); toast('התוכן יווצר מחדש כשתפתחו את המשימה');
+    });
+    $('#reset').onclick = async () => { if (!confirm('למחוק את כל הנתונים? פעולה זו לא ניתנת לביטול.')) return; if (!confirm('בטוח? כדאי להוריד גיבוי קודם.')) return; await DB.clear(); await loadState(); go('home'); };
+  };
+  draw();
+  if (!enVoices().length) speechSynthesis.onvoiceschanged = () => { if (location.hash === '#settings') draw(); };
+};
+
+/* ================= One active window at a time ================= */
+// Only the window you are using saves data. Switching to another window reloads the latest data there.
+let tabInactive = false;
+const TAB_ID = uid();
+const chan = 'BroadcastChannel' in window ? new BroadcastChannel('english-mastery') : null;
+function showInactive() {
+  let o = $('#inactiveOverlay');
+  if (!o) {
+    o = document.createElement('div'); o.id = 'inactiveOverlay'; o.className = 'modal-bg';
+    o.innerHTML = `<div class="modal center" style="max-width:380px"><h3>האפליקציה כבר פתוחה בחלון אחר</h3><button class="btn" id="resumeHere">להמשיך כאן</button></div>`;
+    document.body.appendChild(o);
+    $('#resumeHere', o).onclick = () => claimTab();
+  }
+}
+async function claimTab() {
+  if (chan) chan.postMessage({ type: 'claim', id: TAB_ID });
+  if (!tabInactive) return;
+  await sleep(250); // let the other window finish saving
+  tabInactive = false;
+  $('#inactiveOverlay')?.remove();
+  await loadState(); render();
+}
+if (chan) chan.onmessage = e => {
+  if (e.data?.type !== 'claim' || e.data.id === TAB_ID || tabInactive) return;
+  stopTrack(); stopAudio(); if (currentRecorder) { currentRecorder.stop(); currentRecorder = null; }
+  tabInactive = true; showInactive();
+};
+// An inactive window stays paused until you click the button, so the message never disappears by itself.
+window.addEventListener('focus', () => { if (!tabInactive) claimTab(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !tabInactive) claimTab(); });
+
+/* ================= Boot ================= */
+(async () => {
+  try { await DB.open(); if (chan) { chan.postMessage({ type: 'claim', id: TAB_ID }); await sleep(250); } await loadState(); }
+  catch (e) { $('#view').innerHTML = `<div class="card"><h3>לא ניתן לפתוח את מאגר הנתונים</h3><p>${esc(e.message)}</p></div>`; return; }
+  try { speechSynthesis.getVoices(); } catch {}
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; $('#installBtn').style.display = 'inline-block'; });
+  window.addEventListener('appinstalled', () => { deferredInstall = null; $('#installBtn').style.display = 'none'; toast('האפליקציה הותקנה ✓'); });
+  $('#installBtn').onclick = () => promptInstall();
+  window.addEventListener('beforeunload', () => flushTrack());
+  render();
+})();
+</script>
+</body>
+</html>
