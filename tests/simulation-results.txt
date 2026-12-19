@@ -1,0 +1,66 @@
+Adaptive engine irt-bayes-1 — synthetic simulations (30 learners per scenario)
+
+A. Selected C1, real reading 1.5, grammar 1.2, vocabulary 1.8 (speaking/writing/listening really C1)
+   reading    true 1.5  final estimate 1.53  tasks to calibrate 4.33 (median 3)  final mismatch 0.14
+   grammar    true 1.2  final estimate 1.22  tasks to calibrate 3.87 (median 3)  final mismatch 0.10
+   vocabulary true 1.8  final estimate 1.83  tasks to calibrate 3.17 (median 3)  final mismatch 0.15
+   listening  true 3  final estimate 3.03  tasks to calibrate 1.33 (median 1)  final mismatch 0.17
+   ✓ reading reaches a suitable level within ~8 tasks on average
+   ✓ grammar moved down by more than one level (from 3)
+   ✓ listening (really C1) stays near C1 — skills independent
+
+B. Selected B1, real level 3.2 in all skills
+   reading    final estimate 3.15  tasks to calibrate 6.97  largest single step 1.23 levels
+   grammar    final estimate 3.15  tasks to calibrate 7.37  largest single step 1.32 levels
+   writing    final estimate 3.15  tasks to calibrate 6.60  largest single step 1.27 levels
+   reading tasks-to-calibrate per learner: 5 5 7 7 9 7 5 14 14 7 5 11 5 10 7 5 7 5 5 5 7 5 5 5 5 7 Infinity 7 11 5
+   example never calibrated: 1/1/1.70/0.62 1/2.5/1.83/0.53 1.75/1.75/2.20/0.45 1.75/2.75/2.12/0.39 1.75/1.75/2.31/0.36 1.75/2.75/2.46/0.34 2.5/2.5/2.54/0.32 2.5/3/2.48/0.30 2.5/2.5/2.54/0.28 2.5/2.5/2.68/0.27 2.5/3/2.75/0.27 2.5/2.5/2.69/0.26 2.5/3.25/2.79/0.25 2.5/2.5/2.89/0.25 2.5/3.25/2.77/0.24 2.5/2.5/2.65/0.24 2.5/2.5/2.68/0.24 2.5/3.25/2.70/0.24 2.5/2.5/2.72/0.23 2.5/2.5/2.68/0.23
+   median 7 tasks; 29/30 learners settled at a suitable level within 20 tasks
+   ✓ reading climbs from B1 to a suitable level (median ≤ 8 tasks, ≥ 90% of learners within 20)
+   ✓ levels are skipped (single steps ≥ 0.75 level happen)
+
+C. Reading B2 for 25 days, 60 days away, returns at 3.0
+   uncertainty (sd) before the break 0.22; tasks after return until suitable level 4.43 (0 never)
+   ✓ returning learner is re-calibrated within ~7 tasks
+
+D. Stable C1 reader (30 tasks), then one task on a very unfamiliar topic
+   estimate drop after the bad task 0.12 levels; task level changed in 0/30 learners
+   ✓ one bad task does not cause a major reduction
+
+E. Uneven skills from selected B2: R 3, V 2, G 1, S 2, W 3, L 1
+   reading    true 3  final estimate 2.99
+   vocabulary true 2  final estimate 2.01
+   grammar    true 1  final estimate 1.01
+   speaking   true 2  final estimate 1.98
+   writing    true 3  final estimate 2.98
+   listening  true 1  final estimate 1.05
+   ✓ every skill ends within 0.45 of its own true level
+
+F. Reading improves steadily from 1.5 to 3.0 over 30 days
+   average lag of the estimate behind true ability 0.39 levels; final estimate 2.75 (true 3.0)
+   ✓ the estimate follows genuine improvement without long delay
+
+G. Writing B2 (stable), then one wild evaluation (all 10s) — reliable vs. flagged unreliable
+   jump after a wild evaluation: reliability 1.0 → 0.13; reliability 0.3 → 0.02 levels
+   reliability computed for an inconsistent, incomplete rubric: 0.48
+   ✓ unreliable evaluations cause no major adjustment
+
+H. Speaking: vocabulary dimension 3.0, grammar dimension 1.5, the rest 2.5
+   vocabulary sub-profile 2.94, grammar sub-profile 1.57; grammar marked as focus in 30/30
+   ✓ dimensions stay separate and the weak one is targeted
+
+Stability: stable B2 learner, 40 days
+   reading    level changes in the last 25 days 0.63; observed success 0.70 (target 0.75)
+   grammar    level changes in the last 25 days 0.67; observed success 0.72 (target 0.8)
+   listening  level changes in the last 25 days 1.13; observed success 0.73 (target 0.75)
+   ✓ few unnecessary level changes for a stable learner
+
+Listening speed: understands content but needs replays at normal speed
+   suggested playback rate after 6 tasks: 0.8; content estimate unchanged: 2.00
+   ✓ speed is lowered without touching content difficulty
+
+Migration from version 1.8
+   reading: mean 2.60 sd 0.40 level 2.5;  grammar: mean 2.00 sd 0.79
+   ✓ old estimates kept; more evidence → less uncertainty
+
+All expectations met (synthetic data only).
