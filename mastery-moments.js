@@ -8,7 +8,7 @@
  */
 (function (root) {
   'use strict';
-  const VERSION = 'mm-1';
+  const VERSION = 'mm-2';
   const ALL = ['reading', 'vocabulary', 'grammar', 'speaking', 'writing', 'listening'];
 
   /* ---------------- A. English insights ---------------- */
@@ -70,7 +70,47 @@
     { id: 'pro-gen-008', title: 'Write decisions down', content: 'Recording a decision and the reasoning behind it prevents repeated debates and helps new colleagues understand why things are the way they are.', relatedFields: ['general'], relatedSkills: ['writing'] },
     { id: 'pro-gen-009', title: 'Know your audience', content: 'The same idea needs different explanations for a specialist and a non-specialist. Adjusting the level of detail is a core communication skill.', relatedFields: ['general'], relatedSkills: ['speaking', 'writing'] },
     { id: 'pro-gen-010', title: 'Clarify the problem first', content: 'Many failed projects solved the wrong problem well. Time spent defining the problem precisely is rarely wasted.', relatedFields: ['general'], relatedSkills: ['reading', 'speaking'] },
-    { id: 'pro-gen-011', title: 'Documentation is a gift to the future', content: 'Clear documentation helps the next person — who may be you in six months — understand a system without having to reverse-engineer it.', relatedFields: ['general'], relatedSkills: ['writing', 'reading'] }
+    { id: 'pro-gen-011', title: 'Documentation is a gift to the future', content: 'Clear documentation helps the next person — who may be you in six months — understand a system without having to reverse-engineer it.', relatedFields: ['general'], relatedSkills: ['writing', 'reading'] },
+    // more general professional insights (every field)
+    { id: 'pro-gen-012', title: 'Confirm in writing', content: 'After an important phone call or meeting, send a short summary: what was agreed, who does what, and by when.', explanation: 'A two-line follow-up prevents misunderstandings and gives everyone the same reference point.', relatedFields: ['general'], relatedSkills: ['writing'] },
+    { id: 'pro-gen-013', title: 'Prepare three points', content: 'Before a meeting or an interview, prepare the three points you most want to say. Everything else can be flexible.', relatedFields: ['general'], relatedSkills: ['speaking'] },
+    { id: 'pro-gen-014', title: 'Say “I don’t know yet”', content: '“I don’t know yet, but I’ll find out and get back to you by Thursday.”', explanation: 'An honest answer with a clear next step builds more trust than a confident guess.', relatedFields: ['general'], relatedSkills: ['speaking'] },
+    { id: 'pro-gen-015', title: 'One email, one topic', content: 'When an email covers one topic, it is easier to answer, search and forward. Two unrelated requests deserve two emails.', relatedFields: ['general'], relatedSkills: ['writing'] },
+    { id: 'pro-gen-016', title: 'Make the next step easy', content: 'End a request with a concrete next step: “Could you reply with a time that suits you this week?”', relatedFields: ['general'], relatedSkills: ['writing', 'speaking'] },
+    { id: 'pro-gen-017', title: 'Check understanding, not agreement', content: '“Does that make sense?” often gets a polite yes. “Which part would you like me to go over again?” gets a real answer.', relatedFields: ['general'], relatedSkills: ['speaking', 'listening'] },
+    { id: 'pro-gen-018', title: 'Interviews are conversations', content: 'In a job interview, short answers with one concrete example are stronger than long general descriptions.', explanation: 'A simple structure: the situation, what you did, and the result.', relatedFields: ['general'], relatedSkills: ['speaking'] },
+    { id: 'pro-gen-019', title: 'Deadlines need a buffer', content: 'If you think a task will take two days, promise three. Delivering early builds a better reputation than delivering late.', relatedFields: ['general'], relatedSkills: ['writing', 'speaking'] },
+    { id: 'pro-gen-020', title: 'Thank people specifically', content: '“Thank you for checking the numbers so carefully” means more than “Thanks for everything.”', relatedFields: ['general'], relatedSkills: ['writing', 'speaking'] },
+    { id: 'pro-gen-021', title: 'Bad news, early', content: 'If a plan is at risk, say so as early as possible. Early warnings give others time to adjust; late surprises do not.', relatedFields: ['general'], relatedSkills: ['speaking', 'writing'] },
+    { id: 'pro-gen-022', title: 'A calm tone wins', content: 'When a message upsets you, wait before replying. A calm, factual answer almost always works better than a fast one.', relatedFields: ['general'], relatedSkills: ['writing'] },
+    { id: 'pro-gen-023', title: 'Your English is a professional asset', content: 'Clear English opens doors to international colleagues, courses and opportunities in almost every profession.', relatedFields: ['general'], relatedSkills: ['reading', 'speaking', 'writing'] },
+    // education and teaching
+    { id: 'pro-edu-001', title: 'Clear instructions', content: 'Give one instruction at a time, check that it was understood, and only then give the next one.', explanation: 'Useful phrases: “First, …” · “When you finish, …” · “Any questions before we start?”', relatedFields: ['education'], relatedSkills: ['speaking'] },
+    { id: 'pro-edu-002', title: 'Wait time', content: 'After asking a question, wait a few seconds before calling on someone. More learners get time to think, and answers become better.', relatedFields: ['education'], relatedSkills: ['speaking', 'listening'] },
+    { id: 'pro-edu-003', title: 'Feedback that teaches', content: '“Your opening is strong. Next time, add an example to support your second point.”', explanation: 'Name what works, then give one specific next step. One clear step is easier to act on than a list.', relatedFields: ['education'], relatedSkills: ['writing', 'speaking'] },
+    { id: 'pro-edu-004', title: 'Writing to parents', content: 'Start with something positive, describe the situation factually, and end with a clear request or next step.', explanation: 'Phrases: “I wanted to share …” · “It would help if …” · “Please let me know if you have any questions.”', relatedFields: ['education'], relatedSkills: ['writing'] },
+    { id: 'pro-edu-005', title: 'Questions that open thinking', content: '“Why do you think so?” · “What would happen if …?” · “How did you get that answer?”', explanation: 'Open questions invite explanation, not just a right or wrong answer.', relatedFields: ['education'], relatedSkills: ['speaking'] },
+    { id: 'pro-edu-006', title: 'Lesson objectives', content: 'A lesson objective describes what learners will be able to do: “By the end of the lesson, students will be able to compare two texts.”', relatedFields: ['education'], relatedSkills: ['writing'] },
+    { id: 'pro-edu-007', title: 'Praise the effort', content: '“You worked hard on this, and it shows” encourages more than “You’re so smart.”', explanation: 'Praising effort and strategy encourages learners to keep trying when tasks become harder.', relatedFields: ['education'], relatedSkills: ['speaking'] },
+    { id: 'pro-edu-008', title: 'Professional reading', content: 'Much research and many teaching resources are published in English. Reading even one short article a week keeps your practice fresh.', relatedFields: ['education'], relatedSkills: ['reading'] },
+    // health care
+    { id: 'pro-hlt-001', title: 'Plain language with patients', content: '“Your blood pressure is a bit high” is clearer to most patients than a technical term.', explanation: 'Save professional terms for colleagues; use everyday words with patients, then check understanding.', relatedFields: ['health'], relatedSkills: ['speaking'] },
+    { id: 'pro-hlt-002', title: 'Teach-back', content: '“Just to make sure I explained it clearly, could you tell me how you’ll take this?”', explanation: 'Asking someone to repeat the instructions in their own words checks your explanation, not their intelligence.', relatedFields: ['health'], relatedSkills: ['speaking', 'listening'] },
+    { id: 'pro-hlt-003', title: 'A clear handover', content: 'A structured handover covers the situation, the background, your assessment and your recommendation.', explanation: 'A fixed order helps the next person find the essential information quickly.', relatedFields: ['health'], relatedSkills: ['speaking', 'writing'] },
+    { id: 'pro-hlt-004', title: 'Open questions', content: '“Can you tell me more about when it started?” invites more information than “Did it start yesterday?”', relatedFields: ['health'], relatedSkills: ['speaking', 'listening'] },
+    { id: 'pro-hlt-005', title: 'Showing empathy in words', content: '“That sounds really difficult.” · “I understand why you’re worried.”', explanation: 'Short, sincere phrases help people feel heard before you move on to the practical details.', relatedFields: ['health'], relatedSkills: ['speaking'] },
+    { id: 'pro-hlt-006', title: 'Precise records', content: 'Good notes are factual, dated and specific. Write what you observed, not what you assumed.', relatedFields: ['health'], relatedSkills: ['writing'] },
+    { id: 'pro-hlt-007', title: 'Polite but clear', content: '“Please don’t eat anything after midnight” is polite and impossible to misunderstand.', explanation: 'In health care, clarity is a form of kindness. Avoid vague words like “try” or “maybe” for important instructions.', relatedFields: ['health'], relatedSkills: ['speaking', 'writing'] },
+    { id: 'pro-hlt-008', title: 'Reading research', content: 'Professional guidelines and research are often published in English first. Start with the abstract and the conclusion.', relatedFields: ['health'], relatedSkills: ['reading'] },
+    // office, accounting and administration
+    { id: 'pro-off-001', title: 'Subject lines that work', content: '“Invoice 2041: payment due 15 March” tells the reader everything before they open the email.', relatedFields: ['office'], relatedSkills: ['writing'] },
+    { id: 'pro-off-002', title: 'Accuracy builds trust', content: 'In numbers and documents, one small error can make readers doubt everything else. A final check is always worth the time.', relatedFields: ['office'], relatedSkills: ['reading', 'writing'] },
+    { id: 'pro-off-003', title: 'A polite payment reminder', content: '“I’m writing to follow up on invoice 2041, which was due last week. Could you let me know when we can expect payment?”', relatedFields: ['office'], relatedSkills: ['writing'] },
+    { id: 'pro-off-004', title: 'Useful office vocabulary', content: 'Invoice · receipt · deadline · attachment · budget · approval', explanation: 'These words appear in almost every office email. Knowing them well makes reading and writing much faster.', relatedFields: ['office'], relatedSkills: ['vocabulary'] },
+    { id: 'pro-off-005', title: 'Organize before you write', content: 'Before writing a report, list the three things the reader must know. Build the report around them.', relatedFields: ['office'], relatedSkills: ['writing'] },
+    { id: 'pro-off-006', title: 'On the phone', content: '“Could you spell that for me, please?” · “Let me read that back to you.”', explanation: 'Names, numbers and dates are easy to mishear. Repeating them back prevents mistakes.', relatedFields: ['office'], relatedSkills: ['listening', 'speaking'] },
+    { id: 'pro-off-007', title: 'One system for tasks', content: 'Keep all your tasks in one list, not in your head. A clear list lowers stress and prevents forgotten details.', relatedFields: ['office'], relatedSkills: ['writing'] },
+    { id: 'pro-off-008', title: 'Formal but friendly', content: '“Thank you for your quick reply.” · “Please find the document attached.” · “Kind regards,”', explanation: 'A few fixed phrases make business emails sound professional without sounding cold.', relatedFields: ['office'], relatedSkills: ['writing'] },
   ];
 
   /* ---------------- C. Growth & mindset ---------------- */
@@ -90,7 +130,49 @@
     { id: 'gr-013', title: 'Small steps compound', content: 'A little practice every day compounds into noticeable change over months.', relatedSkills: ALL },
     { id: 'gr-014', title: 'Asking is a skill', content: 'Asking for clarification is a professional skill, not a sign of weakness.', relatedSkills: ['listening', 'speaking'] },
     { id: 'gr-015', title: 'Meaning before words', content: 'You do not need to understand every word to understand the message. Follow the main idea first.', relatedSkills: ['listening', 'reading'] },
-    { id: 'gr-016', title: 'Measure against yourself', content: 'Compare your English with where it was last month, not with someone else’s.', relatedSkills: ALL }
+    { id: 'gr-016', title: 'Measure against yourself', content: 'Compare your English with where it was last month, not with someone else’s.', relatedSkills: ALL },
+    // motivation for learning a language
+    { id: 'gr-017', title: 'Every word counts', content: 'Each new word you learn is a new way to say what you mean.', relatedSkills: ['vocabulary'] },
+    { id: 'gr-018', title: 'Your accent is welcome', content: 'An accent shows that you speak more than one language. The goal is to be understood, not to sound like someone else.', relatedSkills: ['speaking', 'listening'] },
+    { id: 'gr-019', title: 'Ten minutes matter', content: 'Ten focused minutes today are worth more than an hour you keep planning for later.', relatedSkills: ALL },
+    { id: 'gr-020', title: 'The plateau is part of the path', content: 'There are weeks when progress feels invisible. Your brain is still organizing what you learned — keep going.', relatedSkills: ALL },
+    { id: 'gr-021', title: 'You understand more than you think', content: 'Notice how much of today’s text you understood. A few months ago, much of it would have been unclear.', relatedSkills: ['reading', 'listening'] },
+    { id: 'gr-022', title: 'Speak before you feel ready', content: 'Nobody feels completely ready to speak a new language. People who improve fastest start speaking anyway.', relatedSkills: ['speaking'] },
+    { id: 'gr-023', title: 'Write it, then fix it', content: 'A first draft does not need to be good. It needs to exist — then you can make it better.', relatedSkills: ['writing'] },
+    { id: 'gr-024', title: 'Listening grows slowly, then quickly', content: 'At first, fast speech sounds like one long word. With regular listening, the words start to separate.', relatedSkills: ['listening'] },
+    { id: 'gr-025', title: 'Grammar is a tool', content: 'Grammar is not a test you pass once. It is a tool that makes your meaning clearer every time you use it.', relatedSkills: ['grammar'] },
+    { id: 'gr-026', title: 'Celebrate small wins', content: 'Understood a sentence on the first try? Used a new word correctly? That is real progress — notice it.', relatedSkills: ALL },
+    { id: 'gr-027', title: 'Consistency beats intensity', content: 'Learning a little every day is more effective than learning a lot once in a while.', relatedSkills: ALL },
+    { id: 'gr-028', title: 'A language opens doors', content: 'With every level you reach in English, more books, courses and conversations become open to you.', relatedSkills: ['reading', 'listening'] },
+    { id: 'gr-029', title: 'Mistakes show you the way', content: 'Every correction shows you exactly what to practice next. A mistake you notice is already half fixed.', relatedSkills: ['grammar', 'writing', 'speaking'] },
+    { id: 'gr-030', title: 'Your own pace', content: 'There is no single right speed for learning a language. The right pace is the one you can keep.', relatedSkills: ALL },
+    { id: 'gr-031', title: 'Reading builds everything', content: 'Regular reading quietly improves your vocabulary, grammar and writing at the same time.', relatedSkills: ['reading', 'vocabulary'] },
+    { id: 'gr-032', title: 'Coming back counts', content: 'Missed a few days? Returning is what matters. Every learner has breaks; successful learners come back.', relatedSkills: ALL },
+    { id: 'gr-033', title: 'Think of one real use', content: 'Picture one real situation where you will use today’s English: an email, an interview, a conversation. Learning with a purpose sticks.', relatedSkills: ALL },
+    { id: 'gr-034', title: 'Courage is a skill too', content: 'Each time you speak despite the fear of a mistake, speaking becomes a little easier next time.', relatedSkills: ['speaking'] },
+    { id: 'gr-035', title: 'Words need several meetings', content: 'Forgetting a new word is normal. Most words need several meetings before they stay.', relatedSkills: ['vocabulary'] },
+    { id: 'gr-036', title: 'Progress hides in the details', content: 'Today you may have chosen a better word, or noticed a mistake by yourself. These quiet improvements add up.', relatedSkills: ALL },
+    // general motivation
+    { id: 'gr-037', title: 'Start small', content: 'The hardest part of a big task is usually the first step. Make the first step so small that it is easy to begin.', relatedSkills: ALL },
+    { id: 'gr-038', title: 'Done is better than perfect', content: 'A finished piece of work can be improved. A perfect plan that is never started cannot.', relatedSkills: ['writing'] },
+    { id: 'gr-039', title: 'Effort is never wasted', content: 'Even when a result disappoints you, the skills you built on the way stay with you.', relatedSkills: ALL },
+    { id: 'gr-040', title: 'Invest in yourself', content: 'Time spent learning is an investment that keeps paying back, in every job and every stage of life.', relatedSkills: ALL },
+    { id: 'gr-041', title: 'Focus on the next step', content: 'When a goal feels far away, focus only on the next step. A long road is crossed one step at a time.', relatedSkills: ALL },
+    { id: 'gr-042', title: 'Habits carry you', content: 'Motivation helps you start; habits keep you going on the days motivation is low.', relatedSkills: ALL },
+    { id: 'gr-043', title: 'Be kind to yourself', content: 'Talk to yourself the way you would talk to a good friend who is learning something new.', relatedSkills: ALL },
+    { id: 'gr-044', title: 'Difficult means growing', content: 'If something feels difficult, it usually means you are learning something new — not that you can’t do it.', relatedSkills: ALL },
+    { id: 'gr-045', title: 'Your future self will thank you', content: 'The effort you make today is a gift to the person you will be next year.', relatedSkills: ALL },
+    { id: 'gr-046', title: 'Ask for help early', content: 'Asking for help early saves time and energy. Strong learners and strong professionals ask questions.', relatedSkills: ['speaking', 'listening'] },
+    { id: 'gr-047', title: 'Curiosity keeps learning alive', content: 'Follow what interests you. Curiosity makes learning feel less like work and helps you remember more.', relatedSkills: ['reading', 'listening'] },
+    { id: 'gr-048', title: 'Rest is part of the work', content: 'Rest is not a break from progress. Your mind needs it to organize and strengthen what you learned.', relatedSkills: ALL },
+    { id: 'gr-049', title: 'Look how far you’ve come', content: 'When you feel you are not moving, look back at where you started. The distance is often bigger than you think.', relatedSkills: ALL },
+    { id: 'gr-050', title: 'Goals become plans', content: 'A goal becomes a plan when it has a time and a first action: “Today at eight, I will practice for ten minutes.”', relatedSkills: ALL },
+    { id: 'gr-051', title: 'Confidence is built', content: 'Confidence is not something you either have or don’t have. It is built from small experiences of success.', relatedSkills: ['speaking'] },
+    { id: 'gr-052', title: 'Learn from every result', content: 'Instead of asking “Did I succeed?”, ask “What did I learn?” The second question always has an answer.', relatedSkills: ALL },
+    { id: 'gr-053', title: 'Small promises', content: 'Keep small promises to yourself. Each one you keep makes the next one easier to keep.', relatedSkills: ALL },
+    { id: 'gr-054', title: 'Your effort matters', content: 'Talent may give some people a head start, but steady effort is what carries learners to the finish.', relatedSkills: ALL },
+    { id: 'gr-055', title: 'Make it visible', content: 'Write down one thing you learned today. Seeing your progress on paper makes it real.', relatedSkills: ['writing'] },
+    { id: 'gr-056', title: 'Today counts', content: 'You don’t have to do everything today. You only have to do today’s part.', relatedSkills: ALL }
   ];
 
   const LIBRARY = [
@@ -99,11 +181,15 @@
     ...GROWTH.map(x => ({ ...x, category: 'growth', relatedFields: ['general'] }))
   ];
 
-  // Category rotation: English and professional insights get the main emphasis, growth stays present.
+  // Category rotation: English, professional and growth & motivation each get a third.
   // A fixed cycle (not random percentages) guarantees variety from one loading screen to the next.
-  const CYCLE = ['english', 'professional', 'english', 'professional', 'growth'];
+  const CYCLE = ['english', 'growth', 'professional', 'english', 'growth', 'professional'];
   const SOFTWARE_RE = /(software|program|develop|engineer|computer|code|coding|devops|data|web|תוכנה|תכנות|מתכנת|פיתוח|מחשב|הנדסת)/i;
-  const domainOf = field => field && SOFTWARE_RE.test(String(field)) ? 'software' : 'general';
+  const EDU_RE = /(teach|educat|school|kindergarten|tutor|lectur|הורא|מורה|חינוך|גננת|גן ילדים|הדרכ|מדריכ|מרצה|בית ספר|סמינר)/i;
+  const HEALTH_RE = /(nurs|doctor|medic|health|pharm|therap|clinic|dent|hospital|סיעוד|אחות|רופא|רפוא|בריאות|רוקח|תרפי|פיזיותרפ|קלינאי|דיאטנ|שיניים|בית חולים|מרפאה)/i;
+  const OFFICE_RE = /(account|bookkeep|finance|admin|secretar|office|payroll|insurance|bank|הנהלת חשבונות|חשבונ|כספים|מזכיר|משרד|אדמיניסטר|שכר|ביטוח|בנק|פקיד)/i;
+  const domainOf = field => { const f = String(field || ''); if (!f) return 'general';
+    return SOFTWARE_RE.test(f) ? 'software' : HEALTH_RE.test(f) ? 'health' : EDU_RE.test(f) ? 'education' : OFFICE_RE.test(f) ? 'office' : 'general'; };
 
   const KEY = 'em-mm-recent', KEEP = 24, TURN = 'em-mm-turn';
   let memTurn = 0;

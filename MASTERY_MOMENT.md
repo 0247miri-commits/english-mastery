@@ -58,3 +58,10 @@ Each item has `id`, `category`, `title`, `content`, an optional `explanation`, `
 |---|---|
 | `node tests/mastery-moments.test.js` | Library size and metadata, unique ids and content, at least 3 English insights per skill, no immediate repeats, no repeats within 24 picks, the category cycle (80/80/40 in 200 picks), skill-aware but varied, field rules, never fails, about 0.01 ms per pick |
 | Browser lifecycle | 16/16: nothing in the first second, subtle indicator at about 1 s, card at about 2.4 s, the task replaces it, no extra AI requests, cached tasks open at once, slow failure ends in a clean error, no stale timer brings it back, leaving mid-load is safe, rotation on long waits, works with no connection to the AI |
+
+## mm-2 (v1.34): more motivation, more fields
+- Library: 146 insights. 30 English, 60 professional, 56 growth & motivation (20 on learning a language, 20 general motivation, the earlier 16).
+- Cycle: English, growth, professional, English, growth, professional: a third each.
+- Professional fields: software (13), education (8), health (8), office and accounting (8), and 23 general ones for everybody.
+  `domainOf(field)` matches the profile field in English or Hebrew (e.g. מורה, גננת, אחות, רופאה, הנהלת חשבונות, מזכירה).
+  A learner sees her own field's insights and the general ones, never another field's.

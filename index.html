@@ -376,7 +376,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const norm = s => String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9' -]/g, ' ').replace(/\s+/g, ' ').trim();
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const arr = x => Array.isArray(x) ? x : (x ? [x] : []);
-const APP_VERSION = '1.33';
+const APP_VERSION = '1.34';
 const isRest = date => (S.profile.restDays || [5]).includes(parseD(date).getDay());
 /* ================= UI text (copy spec, v1.20) =================
  * Static interface wording in one place. Hebrew interface, feminine singular; brand lines stay in English. */
@@ -1037,7 +1037,7 @@ document.addEventListener('click', async e => {
  * 2.4 s:   the Mastery Moment card, with one insight; a new insight every 14 s on long waits
  * Done or failed: every timer is cleared; a stale load never writes over a newer screen. */
 let navSeq = 0;
-const MM_CAT = { english: 'English insight', professional: 'Professional insight', growth: 'Growth & mindset' };
+const MM_CAT = { english: 'English insight', professional: 'Professional insight', growth: 'Growth & motivation' };
 // Reading time for one insight, sized for learners reading in a second language:
 // ~100 words per minute (0.6 s a word, a careful L2 reading pace) plus 5 s to settle, never under 12 s.
 const mmReadMs = it => Math.max(12000, 5000 + 600 * `${it.title} ${it.content} ${it.explanation || ''}`.split(/\s+/).length);
