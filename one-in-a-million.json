@@ -1,0 +1,560 @@
+{
+  "id": "one-in-a-million",
+  "title": "One in a Million",
+  "artist": "",
+  "sourceFile": "אחד למליון מרדכי שפירא.mp3",
+  "isPublished": true,
+  "contentRightsStatus": {
+    "audio": "approved",
+    "lyrics": "approved",
+    "translations": "approved"
+  },
+  "audioSource": {
+    "type": "file",
+    "src": "audio/one-in-a-million.mp3",
+    "duration": 240
+  },
+  "difficulty": {
+    "vocabulary": 1,
+    "idioms": 2,
+    "structure": 1,
+    "clarity": 1,
+    "speed": 1,
+    "unfamiliar": 0
+  },
+  "contentFlags": [],
+  "learningObjectives": [
+    "הבנת ביטויים כמו 'state of mind' ו-'pay to try'",
+    "שימוש בביטויי העדפה כמו 'would rather be'",
+    "הבחנה בין ניגודים והשוואות באמצעות 'compare and contrast'"
+  ],
+  "intro": {
+    "theme_he": "השיר עוסק בקבלה עצמית, בהבנה שאין טעם להשוות את עצמנו לאחרים, ובייחודיות שיש בכל אדם.",
+    "why_he": "תלמדי ביטויים נפוצים לתיאור תחושות פנימיות, שימוש בביטויי השוואה, וביטויי העצמה אישית באנגלית ברורה."
+  },
+  "lyrics": [
+    {
+      "section": "Verse 1",
+      "lines": [
+        {
+          "id": "l1",
+          "en": "Walking down the streets I look alive",
+          "he": "הולך ברחובות, אני נראה מלא חיים",
+          "t": [
+            32.2,
+            35.7
+          ]
+        },
+        {
+          "id": "l2",
+          "en": "No one knows what’s going on inside",
+          "he": "אף אחד לא יודע מה עובר עליי בפנים",
+          "t": [
+            35.8,
+            39.7
+          ]
+        },
+        {
+          "id": "l3",
+          "en": "So much I cannot do, just wanna be more like you",
+          "he": "כל כך הרבה שאני לא מסוגל לעשות, רק רוצה להיות יותר כמוך",
+          "t": [
+            39.8,
+            43.8
+          ]
+        },
+        {
+          "id": "l4",
+          "en": "Doesn’t even pay to try.",
+          "he": "האם בכלל שווה לנסות?",
+          "t": [
+            43.9,
+            47.7
+          ]
+        },
+        {
+          "id": "l5",
+          "en": "I know 1 billion stars come out at night",
+          "he": "אני יודע שמיליארד כוכבים יוצאים בלילה",
+          "t": [
+            47.8,
+            51.5
+          ]
+        },
+        {
+          "id": "l6",
+          "en": "Each one with their own purpose their own light",
+          "he": "כל אחד עם המטרה שלו, האור שלו",
+          "t": [
+            51.6,
+            55.4
+          ]
+        },
+        {
+          "id": "l7",
+          "en": "Those stars are just like me each their own identity",
+          "he": "הכוכבים האלה הם בדיוק כמוני, לכל אחד זהות משלו",
+          "t": [
+            55.5,
+            59.9
+          ]
+        },
+        {
+          "id": "l8",
+          "en": "It’s all in my state of mind.",
+          "he": "הכול תלוי במצב התודעה שלי",
+          "t": [
+            60,
+            63.3
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Chorus",
+      "lines": [
+        {
+          "id": "l9",
+          "en": "CHORUS:",
+          "he": "[פזמון]",
+          "t": [
+            63.3,
+            63.6
+          ]
+        },
+        {
+          "id": "l10",
+          "en": "Because I’m one in a million…",
+          "he": "כי אני אחד למיליון...",
+          "t": [
+            63.5,
+            66.8
+          ]
+        },
+        {
+          "id": "l11",
+          "en": "in a million, I’m one in a million, in a million…",
+          "he": "אחד למיליון, אני יחיד ומיוחד, אחד למיליון...",
+          "t": [
+            66.8,
+            71.3
+          ]
+        },
+        {
+          "id": "l12",
+          "en": "I know in my heart no one can play my part",
+          "he": "אני יודע בלבי שאף אחד לא יכול למלא את מקומי",
+          "t": [
+            71.4,
+            75.6
+          ]
+        },
+        {
+          "id": "l13",
+          "en": "That makes everyone of us one in a million…",
+          "he": "זה מה שהופך כל אחד מאיתנו לאחד למיליון...",
+          "t": [
+            75.7,
+            80.5
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Verse 2",
+      "lines": [
+        {
+          "id": "l14",
+          "en": "I look into the mirror and I ask",
+          "he": "אני מביט במראה ושואל",
+          "t": [
+            97,
+            100.4
+          ]
+        },
+        {
+          "id": "l15",
+          "en": "What do I gain when I compare and I contrast",
+          "he": "מה אני מרוויח כשאני משווה ומחפש הבדלים",
+          "t": [
+            100.5,
+            104.7
+          ]
+        },
+        {
+          "id": "l16",
+          "en": "Although I’m not like you",
+          "he": "למרות שאני לא כמוך",
+          "t": [
+            104.8,
+            107.3
+          ]
+        },
+        {
+          "id": "l17",
+          "en": "There’s a job only I can do",
+          "he": "יש תפקיד שרק אני יכול לבצע",
+          "t": [
+            107.4,
+            109.7
+          ]
+        },
+        {
+          "id": "l18",
+          "en": "There’s no one else on my path.",
+          "he": "אין אף אחד אחר בנתיב שלי",
+          "t": [
+            109.8,
+            113
+          ]
+        },
+        {
+          "id": "l19",
+          "en": "I look into the distance and I smile",
+          "he": "אני מביט אל המרחק ומחייך",
+          "t": [
+            113.1,
+            116.8
+          ]
+        },
+        {
+          "id": "l20",
+          "en": "I know that no one else can walk my mile",
+          "he": "אני יודע שאף אחד אחר לא יכול לצעוד את המייל שלי",
+          "t": [
+            116.9,
+            120.6
+          ]
+        },
+        {
+          "id": "l21",
+          "en": "In my world there’s only me no one else I’d rather be",
+          "he": "בעולם שלי יש רק אותי, לא הייתי רוצה להיות אף אחד אחר",
+          "t": [
+            120.7,
+            125.1
+          ]
+        },
+        {
+          "id": "l22",
+          "en": "There’s nothing more that I need..",
+          "he": "אין שום דבר נוסף שאני צריך",
+          "t": [
+            125.2,
+            128.5
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Chorus",
+      "lines": [
+        {
+          "id": "l23",
+          "en": "CHORUS:",
+          "he": "[פזמון]",
+          "t": [
+            128.5,
+            128.8
+          ]
+        },
+        {
+          "id": "l24",
+          "en": "Because I’m one in a million…",
+          "he": "כי אני אחד למיליון...",
+          "t": [
+            128.8,
+            131.9
+          ]
+        },
+        {
+          "id": "l25",
+          "en": "in a million, I’m one in a million, in a million…",
+          "he": "אחד למיליון, אני יחיד ומיוחד, אחד למיליון...",
+          "t": [
+            132,
+            136.4
+          ]
+        },
+        {
+          "id": "l26",
+          "en": "I know in my heart no one can play my part",
+          "he": "אני יודע בלבי שאף אחד לא יכול למלא את מקומי",
+          "t": [
+            136.5,
+            140.7
+          ]
+        },
+        {
+          "id": "l27",
+          "en": "That makes everyone of us one in a million…",
+          "he": "זה מה שהופך כל אחד מאיתנו לאחד למיליון...",
+          "t": [
+            140.8,
+            145.8
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Bridge",
+      "lines": [
+        {
+          "id": "l28",
+          "en": "Every time I think about all I want to be",
+          "he": "בכל פעם שאני חושב על כל מה שאני רוצה להיות",
+          "t": [
+            160,
+            164.2
+          ]
+        },
+        {
+          "id": "l29",
+          "en": "I find it so impossible, why can’t I just see",
+          "he": "זה נראה לי כל כך בלתי אפשרי, למה אני פשוט לא רואה",
+          "t": [
+            164.3,
+            168
+          ]
+        },
+        {
+          "id": "l30",
+          "en": "That I have everything I need to be the best",
+          "he": "שיש לי כל מה שאני צריך כדי להיות הכי טוב",
+          "t": [
+            168.1,
+            171.6
+          ]
+        },
+        {
+          "id": "l31",
+          "en": "that I can be, yes I believe, I believe that…",
+          "he": "שאני יכול להיות, כן אני מאמין, אני מאמין ש...",
+          "t": [
+            171.7,
+            175.7
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Chorus",
+      "lines": [
+        {
+          "id": "l32",
+          "en": "I am one in a million…",
+          "he": "אני אחד למיליון...",
+          "t": [
+            175.8,
+            178.9
+          ]
+        },
+        {
+          "id": "l33",
+          "en": "in a million, I’m one in a million, in a million…",
+          "he": "אחד למיליון, אני יחיד ומיוחד, אחד למיליון...",
+          "t": [
+            179,
+            183.7
+          ]
+        },
+        {
+          "id": "l34",
+          "en": "I know in my heart no one can play my part",
+          "he": "אני יודע בלבי שאף אחד לא יכול למלא את מקומי",
+          "t": [
+            183.8,
+            188
+          ]
+        },
+        {
+          "id": "l35",
+          "en": "That makes everyone of us one in a million…",
+          "he": "זה מה שהופך כל אחד מאיתנו לאחד למיליון...",
+          "t": [
+            188.1,
+            193
+          ]
+        },
+        {
+          "id": "l36",
+          "en": "CHORUS:",
+          "he": "[פזמון]",
+          "t": [
+            193,
+            193.5
+          ]
+        },
+        {
+          "id": "l37",
+          "en": "Because I’m one in a million…",
+          "he": "כי אני אחד למיליון...",
+          "t": [
+            193.5,
+            196.5
+          ]
+        },
+        {
+          "id": "l38",
+          "en": "in a million, I’m one in a million, in a million…",
+          "he": "אחד למיליון, אני יחיד ומיוחד, אחד למיליון...",
+          "t": [
+            196.5,
+            200
+          ]
+        },
+        {
+          "id": "l39",
+          "en": "I know in my heart no one can play my part",
+          "he": "אני יודע בלבי שאף אחד לא יכול למלא את מקומי",
+          "t": [
+            200.1,
+            204
+          ]
+        },
+        {
+          "id": "l40",
+          "en": "That makes everyone of us one in a million…",
+          "he": "זה מה שהופך כל אחד מאיתנו לאחד למיליון...",
+          "t": [
+            204.1,
+            224
+          ]
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "pay to try",
+      "he": "משתלם / שווה לנסות",
+      "note_he": "הפועל pay משמש כאן במשמעות של כדאיות או תועלת, ולא של תשלום כספי.",
+      "kind": "idiom",
+      "line": "l4"
+    },
+    {
+      "en": "state of mind",
+      "he": "מצב תודעה / הלך רוח",
+      "note_he": "צירוף מקובל מאוד המתאר את הגישה הנפשית או התפיסה של אדם לגבי המציאות.",
+      "kind": "expression",
+      "line": "l8"
+    },
+    {
+      "en": "one in a million",
+      "he": "אחד למיליון / יחיד ומיוחד",
+      "note_he": "ביטוי נפוץ לתיאור משהו או מישהו נדיר ויוצא דופן.",
+      "kind": "idiom",
+      "line": "l10"
+    },
+    {
+      "en": "play my part",
+      "he": "למלא את התפקיד שלי",
+      "note_he": "מושאל מעולם התיאטרון (to play a part), במשמעות של מימוש הייעוד או המשימה האישית.",
+      "kind": "idiom",
+      "line": "l12"
+    },
+    {
+      "en": "compare and contrast",
+      "he": "להשוות ולעמת / לחפש דמיון ושוני",
+      "note_he": "צירוף כפול פופולרי באנגלית; compare בוחן לרוב נקודות דמיון ו-contrast נקודות שוני.",
+      "kind": "expression",
+      "line": "l15"
+    },
+    {
+      "en": "walk my mile",
+      "he": "ללכת את הדרך שלי",
+      "note_he": "מבוסס על הביטוי המוכר 'walk a mile in someone's shoes' (להיכנס לנעליים של מישהו).",
+      "kind": "expression",
+      "line": "l20"
+    },
+    {
+      "en": "I'd rather be",
+      "he": "הייתי מעדיף להיות",
+      "note_he": "קיצור של I would rather be – מבנה תקני להבעת העדפה אישית.",
+      "kind": "expression",
+      "line": "l21"
+    }
+  ],
+  "listeningQuestions": [
+    {
+      "q": "What is the singer's main realization throughout the song?",
+      "options": [
+        "That everyone has their own unique value and purpose",
+        "That becoming a doctor or a lawyer is necessary for success",
+        "That comparing oneself to others helps improve skills"
+      ],
+      "answer": 0,
+      "explain_he": "השיר מדגיש שלאחר הספקות, הדובר מבין שכל אחד הוא 'אחד למיליון' עם ייעוד מיוחד שאיש לא יכול להחליף."
+    },
+    {
+      "q": "Why does the singer mention the stars at night?",
+      "options": [
+        "To explain how dark the night street can feel",
+        "To illustrate that each individual has a unique light and role",
+        "To complain about feeling small and insignificant"
+      ],
+      "answer": 1,
+      "explain_he": "הדובר משווה את עצמו לכוכבים, שלכל אחד מהם יש מטרה ואור משלו, וכך גם לכל אדם."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "gap",
+      "line": "l8",
+      "text": "It’s all in my ___ of mind.",
+      "answers": [
+        "state"
+      ],
+      "explain_he": ""
+    },
+    {
+      "type": "gap",
+      "line": "l12",
+      "text": "I know in my ___ no one can play my part",
+      "answers": [
+        "heart"
+      ],
+      "explain_he": ""
+    },
+    {
+      "type": "meaning",
+      "line": "l4",
+      "q": "What does 'Does it even pay to try?' mean?",
+      "options": [
+        "Do I have to pay money before I try?",
+        "Is it even worth the effort to try?",
+        "Will someone pay me if I try hard?"
+      ],
+      "answer": 1,
+      "explain_he": "בביטוי 'it pays to...', המשמעות היא שהדבר כדאי, משתלם או שווה את המאמץ."
+    },
+    {
+      "type": "meaning",
+      "line": "l12",
+      "q": "What does 'no one can play my part' mean in this context?",
+      "options": [
+        "No actor agreed to take the role",
+        "Nobody else can replace me or live my unique purpose",
+        "Nobody wants to play games with me"
+      ],
+      "answer": 1,
+      "explain_he": "המשמעות היא שאף אדם אחר לא יכול למלא את התפקיד הייחודי של הדובר בחיים."
+    },
+    {
+      "type": "interpret",
+      "q": "What changes between the first verse and the second verse?",
+      "options": [
+        "The singer decides to quit trying completely",
+        "The singer moves from feeling insecure and comparing himself to accepting his uniqueness",
+        "The singer realizes he wants to become famous like the stars"
+      ],
+      "answer": 1,
+      "explain_he": "בבית הראשון יש תחושת חוסר ביטחון ורצון להיות כמו אחרים, ואילו בבית השני יש קבלה עצמית והבנה שאין טעם להשוות."
+    },
+    {
+      "type": "repeat",
+      "line": "l17",
+      "explain_he": "האזיני לשורה, ואז אמרי אותה בקול בקצב של השיר."
+    }
+  ]
+}
