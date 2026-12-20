@@ -155,6 +155,29 @@
     st.migratedFrom = '1.8';
     return st;
   }
+  // The learner changed the selected level in settings. Keep all evidence and treat the new choice as one more
+  // piece of evidence with the same uncertainty as the original starting choice (priorSd):
+  //   posterior × N(new level, priorSd), then widen back to the previous uncertainty.
+  // With little evidence the estimate moves most of the way to the new level; with strong evidence it moves little.
+  // The uncertainty never shrinks (a self-report is not proof), and the skill re-enters rapid calibration,
+  // so the next results correct the estimate quickly in either direction.
+  function rebase(state, newLevel, date) {
+    const pull = gaussian(newLevel, PARAMS.priorSd), log = { date, from: state.baseline, to: newLevel, skills: {} };
+    for (const k of SKILLS) {
+      const sk = state.skills[k]; if (!sk) continue;
+      const before = moments(sk.post);
+      let p = normalize(sk.post.map((x, i) => x * pull[i]));
+      const after = moments(p);
+      p = widen(p, Math.max(0, before.sd * before.sd - after.sd * after.sd));
+      const m = moments(p);
+      sk.post = compact(p); sk.status = 'calibrating'; sk.prevDiff = sk.diff;
+      sk.diff = clamp(roundStep(m.mean), PARAMS.minLevel, PARAMS.maxLevel);
+      log.skills[k] = { meanBefore: +before.mean.toFixed(3), sdBefore: +before.sd.toFixed(3), mean: +m.mean.toFixed(3), sd: +m.sd.toFixed(3) };
+    }
+    (state.rebases ||= []).push(log);
+    state.baseline = newLevel;
+    return state;
+  }
   function estimate(sk) {
     const { mean, sd } = moments(sk.post);
     const confidence = sd < 0.25 ? 'high' : sd < 0.4 ? 'medium' : 'low';
@@ -332,7 +355,7 @@
     return +clamp(rel, 0.1, 1).toFixed(3);
   }
 
-  const AdaptiveEngine = { VERSION, PARAMS, TARGET, SKILLS, init, migrate, decay, update, taskConfig, estimate, label, cefrText, describe,
+  const AdaptiveEngine = { VERSION, PARAMS, TARGET, SKILLS, init, migrate, rebase, decay, update, taskConfig, estimate, label, cefrText, describe,
     grammarTopic, weakTopics, updateSpeed, rubricReliability, _internals: { GRID, pCorrect, itemB, predictedSuccess, moments, KINDS } };
   if (typeof module !== 'undefined' && module.exports) module.exports = AdaptiveEngine; else root.AdaptiveEngine = AdaptiveEngine;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,48 @@
+{
+  "id": "demo-small-steps",
+  "title": "Small Steps",
+  "artist": "English Mastery (demo)",
+  "isDemo": true,
+  "isPublished": false,
+  "contentRightsStatus": { "audio": "approved", "lyrics": "approved", "translations": "approved", "note": "Original demo text and placeholder melody written for the app. Replace with a real song." },
+  "audioSource": { "type": "file", "src": "audio/demo-small-steps.mp3", "duration": 32 },
+  "difficulty": { "vocabulary": 1, "idioms": 2, "structure": 1, "clarity": 2, "speed": 1, "unfamiliar": 1 },
+  "learningObjectives": ["להבין ביטויים של התקדמות הדרגתית", "לזהות את הביטוי show up", "לחזור על שורה בקצב ובהגייה של השיר"],
+  "tags": ["growth", "motivation"],
+  "intro": {
+    "background_he": "שיר הדגמה קצר שנכתב עבור האפליקציה, כדי להראות איך עמוד שיר עובד. המנגינה זמנית.",
+    "theme_he": "התקדמות בצעדים קטנים, וטעויות כחלק מהדרך.",
+    "why_he": "הוא מלא בביטויים שימושיים לדיבור על התקדמות: one step at a time, getting there, show up."
+  },
+  "lyrics": [
+    { "section": "Verse 1", "lines": [
+      { "id": "l1", "t": [0, 4], "en": "Every morning I open the page,", "he": "כל בוקר אני פותחת את הדף," },
+      { "id": "l2", "t": [4, 8], "en": "one new word, one step at a time.", "he": "מילה חדשה אחת, צעד אחר צעד." },
+      { "id": "l3", "t": [8, 12], "en": "I don't need to get it right today,", "he": "אני לא צריכה לעשות את זה מושלם היום," },
+      { "id": "l4", "t": [12, 16], "en": "I just need to show up and try.", "he": "אני רק צריכה להגיע ולנסות." }
+    ]},
+    { "section": "Chorus", "lines": [
+      { "id": "l5", "t": [16, 20], "en": "Small steps, I'm getting there,", "he": "צעדים קטנים, אני מתקרבת," },
+      { "id": "l6", "t": [20, 24], "en": "word by word, I'm finding my voice.", "he": "מילה אחר מילה, אני מוצאת את הקול שלי." },
+      { "id": "l7", "t": [24, 28], "en": "Mistakes are part of the way,", "he": "טעויות הן חלק מהדרך," },
+      { "id": "l8", "t": [28, 32], "en": "and learning is my choice.", "he": "והלמידה היא הבחירה שלי." }
+    ]}
+  ],
+  "vocabulary": [
+    { "en": "one step at a time", "he": "צעד אחר צעד", "note_he": "מתקדמים לאט ובהדרגה, בלי למהר.", "line": "l2", "kind": "expression" },
+    { "en": "get it right", "he": "לעשות נכון, להצליח", "note_he": "נפוץ מאוד בדיבור: I finally got it right.", "line": "l3", "kind": "expression" },
+    { "en": "show up", "he": "להגיע, להתייצב", "note_he": "גם במובן של לעשות את המאמץ בפועל, יום אחרי יום.", "line": "l4", "kind": "phrasal verb" },
+    { "en": "I'm getting there", "he": "אני מתקרבת (למטרה)", "note_he": "אומרים כשעוד לא סיימנו, אבל מתקדמים.", "line": "l5", "kind": "expression" },
+    { "en": "find my voice", "he": "למצוא את הקול שלי", "note_he": "מטפורה: לפתח ביטחון ודרך ביטוי אישית.", "line": "l6", "kind": "idiom" }
+  ],
+  "listeningQuestions": [
+    { "q": "What does the singer do every morning?", "options": ["She opens the page", "She goes for a walk", "She calls a teacher"], "answer": 0, "explain_he": "השורה הראשונה: Every morning I open the page." },
+    { "q": "How does the singer feel about mistakes?", "options": ["They are a reason to stop", "They are part of the way", "They never happen"], "answer": 1, "explain_he": "בפזמון: Mistakes are part of the way." }
+  ],
+  "exercises": [
+    { "type": "gap", "line": "l6", "text": "word by word, I'm finding my ___.", "answers": ["voice"], "explain_he": "find my voice: למצוא את הקול שלי." },
+    { "type": "meaning", "line": "l5", "q": "What does \"I'm getting there\" mean here?", "options": ["I am arriving at a place", "I am making progress", "I am leaving"], "answer": 1, "explain_he": "בהקשר הזה זה לא מקום פיזי, אלא התקדמות למטרה." },
+    { "type": "interpret", "q": "What is the main message of the song?", "options": ["Learning needs to be perfect", "Small, steady effort leads to progress", "Mornings are the best time to sleep"], "answer": 1, "explain_he": "השיר חוזר על הרעיון של צעדים קטנים והתמדה." },
+    { "type": "repeat", "line": "l5", "explain_he": "האזיני לשורה, ואז אמרי אותה בקול בקצב של השיר." }
+  ]
+}

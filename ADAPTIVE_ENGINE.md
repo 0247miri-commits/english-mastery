@@ -155,3 +155,34 @@ The *regular* level (`diff`) is stored separately from probe and challenge level
 - Vocabulary review results mix ability with forgetting.
 - In the simulations, the observed success for stable learners (0.70–0.73) sits slightly under the target (0.75–0.80), because of the planned challenge tasks.
 - About 1 in 30 synthetic learners who chose B1 but are really C1 took more than 20 tasks to settle (scenario B). Six multiple-choice items per task carry limited information.
+
+## Changing the selected level (`AE.rebase`, app v1.15)
+
+When the learner picks a different level in settings, the estimates are **not** reset (before v1.15, `initAdaptive(true)` archived the state and restarted all six skills from the new level). For each skill:
+
+1. **Treat the new choice as evidence.** The posterior is multiplied by `N(new level, priorSd)`. This is the same uncertainty the original starting choice carried, so no new constant is introduced.
+   - With no evidence, the estimate moves halfway, because there are two equal pieces of evidence.
+   - With strong evidence, it barely moves: after 25 tasks it moved 0.1 of a level.
+2. **Keep the uncertainty.** The posterior is widened back to its previous width, so a self-report never makes the engine more confident.
+3. **Re-enter rapid calibration.** The skill goes back to `calibrating`, so the next results correct the estimate quickly in either direction. In the test, one task was enough to return near the previous estimate.
+
+**Kept:** history, evidence counts, sub-skills and listening speed.
+
+**Logged:** each change is recorded in `state.rebases` with every skill's mean and sd before and after.
+
+**Onboarding:** a new learner has no evidence, so the level chosen at onboarding is used as the exact starting point.
+
+**Test:** `node tests/rebase.test.js`.
+
+## Familiarity and conceptual load (decision, v1.15)
+
+Familiarity and conceptual load are recorded with every task but do **not** change how much a result counts as English evidence.
+
+Why:
+- They are planned labels and Gemini estimates, not measurements of this learner.
+- The handoff states that conceptual load must not change the estimates.
+- Partly ignoring a correct answer on a familiar topic would slow genuine progress, with no evidence yet that familiarity inflates scores.
+
+The protection that exists today: questions must be answerable from the material itself, and concepts are explained inside the text.
+
+Revisit in Phase 3, using the internal analysis on the progress screen, once real data shows whether results on own-field or high-load tasks differ systematically from other tasks at the same level.
