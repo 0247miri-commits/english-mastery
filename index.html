@@ -238,6 +238,10 @@ details.hday[open]>summary::before{transform:rotate(90deg)}
 .mm-title{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:18px;color:var(--champ);margin-top:6px}
 .mm-content{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:clamp(19px,2.6vh,23px);line-height:1.45;margin-top:6px;color:var(--ink)}
 .mm-expl{font-size:16px;line-height:1.6;color:var(--muted);margin-top:8px}
+/* each category has its own colour: English blue, professional terracotta, growth & motivation green */
+.mm-c-english{--mmc:var(--h-vocabulary)}.mm-c-professional{--mmc:var(--h-grammar)}.mm-c-growth{--mmc:var(--h-reading)}
+.mm-insight[class*="mm-c-"]{border-left:5px solid var(--mmc);background:color-mix(in srgb,var(--mmc) 10%,var(--sunken))}
+.mm-insight[class*="mm-c-"] .mm-kicker,.mm-insight[class*="mm-c-"] .mm-title{color:var(--mmc)}
 .mm-ctrl{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
 .mm-wait{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:clamp(14px,2.4vh,22px);font-size:13px;color:var(--muted);font-family:"Fraunces",Georgia,serif;font-style:italic}
 .mm-dots{display:inline-flex;gap:5px}.mm-dots i{width:6px;height:6px;border-radius:50%;background:var(--h-reading);opacity:.35;animation:mmDot 1.4s ease-in-out infinite}
@@ -376,7 +380,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const norm = s => String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9' -]/g, ' ').replace(/\s+/g, ' ').trim();
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const arr = x => Array.isArray(x) ? x : (x ? [x] : []);
-const APP_VERSION = '1.34';
+const APP_VERSION = '1.35';
 const isRest = date => (S.profile.restDays || [5]).includes(parseD(date).getDay());
 /* ================= UI text (copy spec, v1.20) =================
  * Static interface wording in one place. Hebrew interface, feminine singular; brand lines stay in English. */
@@ -1045,7 +1049,7 @@ function mmInsight(key) {
   const it = MasteryMoments.get({ skill: key, field: S.profile.field });
   MasteryMoments.remember(it.id);
   mmInsight.last = it;
-  return `<div class="mm-insight" dir="ltr" lang="en"><div class="mm-kicker">A thought to take with you · ${MM_CAT[it.category]}</div>
+  return `<div class="mm-insight mm-c-${it.category}" dir="ltr" lang="en"><div class="mm-kicker">A thought to take with you · ${MM_CAT[it.category]}</div>
     <div class="mm-title">${esc(it.title)}</div><div class="mm-content">${esc(it.content)}</div>${it.explanation ? `<div class="mm-expl">${esc(it.explanation)}</div>` : ''}</div>`;
 }
 // The Mastery Moment card in any container. Returns a stop function. alive(): false once the screen moved on.
@@ -1630,17 +1634,21 @@ Be specific and honest; list up to 8 corrections, most important first.`, { temp
 };
 
 /* ================= SPEAKING ================= */
+let speakTick = null;
 VIEWS.speaking = async el => {
   if (!await withLoading(el, 'speaking', ensureTasks, UI_TEXT.tasks.speaking.loading)) return;
   const T = S.day.tasks.speaking, p = prog('speaking');
   let live = { final: '', interim: '' }, mode = 'main';
-  const rec = new Recorder((f, i) => { live.final = f; live.interim = i; const t = $('#tr'); if (t) t.innerHTML = `${esc(f)}<span class="interim">${esc(i)}</span>`; }, st => {
+  // The words are captured for the feedback but never shown while speaking: only a timer shows that the recording is running.
+  const rec = new Recorder((f, i) => { live.final = f; live.interim = i; }, st => {
     if (st.startsWith('denied')) { toast('אין גישה למיקרופון. אפשר להקליד את התשובה במקום.', 6000); p.typeMode = true; draw(); }
   });
   currentRecorder = rec;
   const draw = () => {
+    clearInterval(speakTick);
     const fb = p.feedback, recording = rec.active;
     const canSpeak = rec.supported && !p.typeMode;
+    const hasTake = !recording && (live.final + live.interim).trim().length > 0;
     el.innerHTML = moduleShell('speaking', `
       <div class="card"><h3>שאלת הדיבור</h3><div class="en" style="font-size:18px;font-weight:600">${esc(T.prompt)} <button class="icon-btn" data-say="${esc(T.prompt)}">🔊</button></div>
         <p class="muted">${esc(T.context_he)}</p>
@@ -1648,29 +1656,30 @@ VIEWS.speaking = async el => {
         <p class="small muted">${UI_TEXT.tasks.speaking.instruction} כדאי לדבר בערך ${esc(T.seconds || 90)} שניות, ואפשר לקחת חצי דקה לחשוב לפני שמתחילים.</p></div>
       ${!fb || mode === 'retry' ? `<div class="card"><h3>${mode === 'retry' ? 'ניסיון חוזר' : 'התשובה שלך'}</h3>
         ${mode === 'retry' ? `<p>${esc(fb.retry_focus_he || 'נסי לומר שוב את החלק הזה בניסוח המשופר.')}</p>` : ''}
-        ${canSpeak ? `<div class="row"><button class="btn" id="recBtn">${recording ? '⏹ עצירת ההקלטה' : '🎙️ התחלת הקלטה'}</button>${recording ? '<span role="status"><span class="rec-dot"></span>מקשיבה… דברי באנגלית</span>' : ''}</div>
-          <div class="transcript" id="tr" style="margin-top:10px">${esc(live.final)}<span class="interim">${esc(live.interim)}</span></div>
-          <p class="small muted">ההקלטה עצמה לא נשמרת, נשמר רק התמלול. <a href="#" id="typeIt">להקליד במקום לדבר</a></p>`
-          : `<p class="small muted">${rec.supported ? '' : 'הדפדפן הזה לא תומך בזיהוי דיבור (כדאי להשתמש ב-Chrome או Edge). '}אפשר להקליד את מה שהיית אומרת:</p><textarea id="typed" class="en"></textarea>`}
+        ${canSpeak ? `<div class="row"><button class="btn" id="recBtn">${recording ? '⏹ עצירת ההקלטה' : hasTake ? '🎙️ הקלטה מחדש' : '🎙️ התחלת הקלטה'}</button>${recording ? '<span role="status"><span class="rec-dot"></span>מקשיבה… דברי באנגלית <span id="recT" class="muted" dir="ltr">0:00</span></span>' : ''}</div>
+          ${hasTake ? `<p class="fb ok" style="margin-top:10px">✓ התשובה הוקלטה${rec.seconds ? ` (${fmtT(rec.seconds)})` : ''}. אפשר לשלוח אותה, או להקליט מחדש.</p>` : ''}
+          <p class="small muted">ההקלטה לא נשמרת. <a href="#" id="typeIt">להקליד במקום לדבר</a></p>`
+          : `<p class="small muted">${rec.supported ? '' : 'הדפדפן הזה לא תומך בהקלטה (כדאי להשתמש ב-Chrome או Edge). '}אפשר להקליד את מה שהיית אומרת:</p><textarea id="typed" class="en"></textarea>`}
         <div class="row" style="margin-top:10px"><button class="btn" id="analyze" ${recording ? 'disabled' : ''}>שליחת התשובה</button>${mode === 'retry' ? '<button class="btn ghost" id="cancelRetry">ביטול</button>' : ''}</div></div>` : ''}
-      ${fb ? `<div class="card"><h3>משוב</h3><div class="small muted en" style="text-align:start">"${esc(p.transcript)}"</div><p>${esc(fb.summary_he)}</p>
+      ${fb ? `<div class="card"><h3>משוב</h3><p>${esc(fb.summary_he)}</p>
         ${scoreBlock(fb.scores, { grammar: 'Grammar דקדוק', vocabulary: 'Vocabulary אוצר מילים', naturalness: 'Naturalness טבעיות', fluency: 'Fluency שטף', coherence: 'Coherence סדר והיגיון', register: 'Register משלב' })}
         ${p.wpm ? `<p class="small muted">קצב דיבור: כ-${p.wpm} מילים לדקה (דיבור טבעי: 120-160).</p>` : ''}
         ${arr(fb.strengths_he).length ? `<h3>מה עשית טוב</h3><p>${arr(fb.strengths_he).map(esc).join(' · ')}</p>` : ''}
         <h3>מה כדאי לשפר</h3>${correctionsBlock(fb.corrections)}
         <h3>ניסוח טבעי יותר</h3><div class="ex">${esc(fb.improved)} <button class="icon-btn" data-say="${esc(fb.improved)}">🔊</button></div>
         ${fb.next_step_he ? `<div class="fb info" style="margin-top:12px"><b>הצעד הבא שלך:</b> ${esc(fb.next_step_he)}</div>` : ''}
-      ${fb.recognition_notes_he ? `<p class="small"><b>הערה על זיהוי הדיבור:</b> ${esc(fb.recognition_notes_he)}</p>` : ''}
-        ${p.retryFb ? `<hr class="s"><h3>הניסיון החוזר</h3><div class="small muted en" style="text-align:start">"${esc(p.retryTranscript)}"</div><p>${esc(p.retryFb.feedback_he)}</p>${p.retryFb.better ? `<div class="ex">${esc(p.retryFb.better)}</div>` : ''}` : ''}
+        ${p.retryFb ? `<hr class="s"><h3>הניסיון החוזר</h3><p>${esc(p.retryFb.feedback_he)}</p>${p.retryFb.better ? `<div class="ex">${esc(p.retryFb.better)}</div>` : ''}` : ''}
         ${p.done ? '' : `<div class="row" style="margin-top:14px">${p.retryFb || mode === 'retry' ? '' : '<button class="btn ghost" id="retry">לנסות שוב חלק מהתשובה</button>'}<button class="btn" id="fin">סיום המשימה</button></div>`}</div>` : ''}
       ${p.done ? doneBox('speaking') : ''}`);
     const rb = $('#recBtn');
     if (rb) rb.onclick = () => { if (rec.active) { rec.stop(); setTimeout(draw, 400); } else { live = { final: '', interim: '' }; rec.start(); draw(); } };
+    if (recording) { const t0 = Date.now(); speakTick = setInterval(() => { const t = $('#recT'); if (!t || !rec.active) return clearInterval(speakTick); t.textContent = fmtT((Date.now() - t0) / 1000); }, 500); }
     const ti = $('#typeIt'); if (ti) ti.onclick = e => { e.preventDefault(); if (rec.active) rec.stop(); p.typeMode = true; draw(); };
     const cr = $('#cancelRetry'); if (cr) cr.onclick = () => { mode = 'main'; draw(); };
     const an = $('#analyze');
     if (an) an.onclick = async () => {
       const text = ($('#typed')?.value || live.final + live.interim).trim();
+      if (!text) { toast(canSpeak ? 'לא נקלט דיבור. נסי להקליט שוב, קרוב יותר למיקרופון.' : 'כתבי את התשובה שלך.'); return; }
       if ((text.match(/\S+/g) || []).length < 8) { toast('התשובה קצרה מדי כדי לתת משוב מועיל. נסי לפתח אותה עוד קצת.'); return; }
       an.disabled = true; an.textContent = 'בודקים את התשובה שלך…';
       const seconds = rec.seconds || 0, words = (text.match(/\S+/g) || []).length;
@@ -1809,7 +1818,7 @@ VIEWS.progress = async el => {
   const insightsHtml = MODULES.map(m => {
     const sk = A().skills[m.key], cap = PI.capability(m.key, AE.estimate(sk), sk.n), dev = PI.developments(m.key, sk, allLogs, t, AE);
     return `<div style="margin:12px 0"><b>${modIcon(m.key, 18)} ${m.he}</b>
-      <div class="${cap.known ? '' : 'muted'} small">${cap.known ? 'את יכולה ' + cap.text + (m.key === 'listening' ? ' <span class="muted">(לפי ההקלטות הממוחשבות באפליקציה)</span>' : m.key === 'speaking' ? ' <span class="muted">(לפי תמלול הדיבור, בלי הערכת הגייה)</span>' : '') : cap.text}</div>
+      <div class="${cap.known ? '' : 'muted'} small">${cap.known ? 'את יכולה ' + cap.text + (m.key === 'listening' ? ' <span class="muted">(לפי ההקלטות הממוחשבות באפליקציה)</span>' : m.key === 'speaking' ? ' <span class="muted">(בלי הערכת הגייה)</span>' : '') : cap.text}</div>
       ${dev.map(d => `<div class="small" style="color:var(--ok)">${d.kind === 'focus' ? '🎯' : d.kind === 'strength' ? '💪' : '🌱'} ${esc(d.text).replace(/\u2066([^\u2069]*)\u2069/g, '<bdi dir="ltr">$1</bdi>')}</div>`).join('')}</div>`;
   }).join('');
   el.innerHTML = `<h1>ההתקדמות שלי</h1><p class="muted">היסטוריית הלמידה שלך מראה איך המיומנויות שלך באנגלית מתפתחות, ואיפה ההזדמנויות הבאות לצמיחה.</p>
@@ -1934,7 +1943,7 @@ VIEWS.history = async el => {
     let body = '';
     if (k === 'reading') body = `<h2 class="en">${esc(d.reading.title)}</h2><div class="reading-text">${String(d.reading.text).split(/\n\s*\n/).map(x => `<p>${esc(x)}</p>`).join('')}</div>`;
     if (k === 'writing') body = `<h3>המשימה</h3><div class="en">${esc(d.tasks?.writing?.task || '')}</div><h3>מה כתבת</h3><div class="ex" style="white-space:pre-wrap">${esc(p.text)}</div>${fb ? `<h3>ניסוח טבעי יותר</h3><div class="ex" style="white-space:pre-wrap">${esc(fb.improved || '')}</div>${fb.next_step_he ? `<div class="fb info"><b>הצעד הבא שלך:</b> ${esc(fb.next_step_he)}</div>` : ''}` : ''}`;
-    if (k === 'speaking') body = `<h3>השאלה</h3><div class="en">${esc(d.tasks?.speaking?.prompt || '')}</div><h3>מה אמרת</h3><div class="ex">${esc(p.transcript)}</div>${fb ? `<h3>ניסוח טבעי יותר</h3><div class="ex">${esc(fb.improved || '')}</div>${fb.next_step_he ? `<div class="fb info"><b>הצעד הבא שלך:</b> ${esc(fb.next_step_he)}</div>` : ''}` : ''}`;
+    if (k === 'speaking') body = `<h3>השאלה</h3><div class="en">${esc(d.tasks?.speaking?.prompt || '')}</div>${fb ? `<h3>ניסוח טבעי יותר</h3><div class="ex">${esc(fb.improved || '')}</div>${fb.next_step_he ? `<div class="fb info"><b>הצעד הבא שלך:</b> ${esc(fb.next_step_he)}</div>` : ''}` : ''}`;
     const mo = modal(`${body}<div class="center" style="margin-top:14px"><button class="btn" id="c">סגירה</button></div>`); $('#c', mo).onclick = () => mo.remove();
   });
 };
@@ -2542,13 +2551,13 @@ VIEWS.song = async el => {
       const i = +b.dataset.rec, target = lineById[s.exercises[i].line]?.en || '', out = $(`[data-recout="${i}"]`, box);
       if (currentRecorder) { currentRecorder.stop(); return; }
       let heard = '';
-      currentRecorder = new Recorder((f, it) => { heard = (f + ' ' + it).trim(); out.textContent = heard; }, async st => {
-        if (st === 'recording') { b.textContent = '⏹ סיום'; return; }
+      currentRecorder = new Recorder((f, it) => { heard = (f + ' ' + it).trim(); }, async st => {
+        if (st === 'recording') { b.textContent = '⏹ סיום'; out.innerHTML = '<span class="rec-dot"></span>מקשיבה…'; return; }
         currentRecorder = null; b.textContent = '🎙 אמרי את השורה';
         if (st.startsWith('denied')) { out.textContent = 'אין גישה למיקרופון. אפשר לסמן "אמרתי אותה".'; return; }
         const want = norm(target).split(/\s+/).filter(Boolean), got = new Set(norm(heard).split(/\s+/));
         const hit = want.filter(w => got.has(w)).length, pct = want.length ? Math.round(hit / want.length * 100) : 0;
-        out.innerHTML = heard ? `<span dir="ltr" class="en">${esc(heard)}</span><br>זוהו ${hit} מתוך ${want.length} מילים (${pct}%). ${pct >= 70 ? 'יפה מאוד.' : 'אפשר להאזין שוב ולנסות עוד פעם.'}` : 'לא נקלט דיבור. נסי שוב.';
+        out.innerHTML = heard ? (pct >= 70 ? '✓ יפה מאוד, השורה נאמרה בבירור.' : 'כמעט. אפשר להאזין לשורה שוב ולנסות עוד פעם.') : 'לא נקלט דיבור. נסי שוב.';
         if (pct >= 70) { p.ex[i] = true; await save(); setTimeout(() => { drawEx(); drawDone(); }, 1600); }
       });
       currentRecorder.start();
